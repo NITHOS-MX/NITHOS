@@ -1,0 +1,115 @@
+/* Cada artículo es un botón .story. La duración se oculta en pantallas pequeñas para reservar espacio al título. */
+.guides {
+  margin-top: clamp(37px, 4.5vw, 73px);
+  border-top: 1px solid var(--line);
+}
+.story {
+  display: flex;
+  align-items: center;
+  gap: clamp(25px, 2.44vw, 51px);
+  width: 100%;
+  min-height: 123px;
+  border-bottom: 1px solid var(--line);
+  padding: 25px 2px;
+  text-align: left;
+}
+.story:hover {
+  background: linear-gradient(90deg, #20409a15, transparent);
+  border-color: var(--line2);
+}
+.story strong {
+  margin-top: 5px;
+  display: block;
+  letter-spacing: -0.026em;
+  font-size: clamp(1.17rem, 1.64vw, 1.87rem);
+  line-height: 1.32;
+}
+.story:hover strong {
+  color: #bcdeff;
+}
+.story .thumb {
+  border: 1px solid #82baff42;
+  background:
+    radial-gradient(ellipse at 40% 104%, #2457edba, transparent 81%),
+    linear-gradient(46deg, #102958, #040b1d);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 75px;
+  flex: none;
+  transform: rotate(-3deg);
+  transition: transform 0.46s var(--ease);
+}
+.story:nth-child(2) .thumb {
+  background: radial-gradient(ellipse at 95% 10%, #6644d5bf, transparent 81%), #0d1640;
+  transform: rotate(4deg);
+}
+.story:last-child .thumb {
+  background: radial-gradient(ellipse at 90% 110%, #4686ba, transparent 81%), #0b2850;
+}
+.story:hover .thumb {
+  transform: rotate(0) scale(1.04);
+}
+.story .thumb svg {
+  width: 31px;
+  height: 31px;
+  color: #d1e9ff;
+}
+.minute {
+  margin-left: auto;
+  flex: none;
+  color: var(--steel);
+  font:
+    400 0.98rem var(--font-label),
+    sans-serif;
+}
+.story > svg {
+  margin: 0 15px;
+  width: 23px;
+  height: 23px;
+}
+
+@media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  .story {
+    gap: 16px;
+    min-height: 95px;
+    padding: 24px 0;
+  }
+  .story .thumb {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+  }
+  .story .thumb svg {
+    width: 22px;
+    height: 22px;
+  }
+  .story strong {
+    font-size: 1.05rem;
+  }
+  .story small {
+    font-size: 0.68rem;
+  }
+  .minute {
+    display: none;
+  }
+  .story > svg {
+    margin: 0 3px 0 auto;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 390px) {
+  .story {
+    gap: 11px;
+  }
+  .story strong {
+    font-size: 0.988rem;
+  }
+  .story .thumb {
+    width: 42px;
+    height: 42px;
+  }
+}

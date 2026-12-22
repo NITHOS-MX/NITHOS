@@ -1,0 +1,112 @@
+---
+import { cabins, links, rituals } from '../data/bruma';
+import Icon from './Icon.astro';
+---
+<dialog id="website" class="wide" aria-label="Bruma · Cabañas en la sierra">
+  <div class="br-head">
+    <button class="br-brand" data-br-go="bruma-inicio">Bruma<span>CABAÑAS</span></button>
+    <div class="br-nav" role="navigation" aria-label="Secciones de Bruma">
+      {links.map(([label, id]) => <button data-br-go={id}>{label}</button>)}
+    </div>
+    <span class="br-place"><Icon name="pin" /> Santiago, N.L.</span>
+    <button class="br-book" data-br-go="bruma-contacto">Reservar</button>
+    <button class="br-close" data-close aria-label="Cerrar Bruma y volver al portafolio"><Icon name="close" /></button>
+  </div>
+  <div class="modalBody br-page">
+    <div id="bruma-inicio" class="webView" data-light="1" tabindex="-1">
+      <div class="webSky" aria-hidden="true"><div></div><div></div><div></div></div>
+      <div class="br-hero-copy">
+        <span class="br-over">Escápate a la sierra</span><h2>Tu pausa<br/><em>en el bosque.</em></h2>
+        <button id="toCabins" data-br-go="cabins">Ver cabañas <Icon name="down" /></button>
+      </div>
+      <span class="br-caption">Sierra Madre Oriental · Nuevo León</span>
+      <div class="timePicker" aria-label="Hora del paisaje" role="group">
+        {['Mañana', 'Atardecer', 'Noche'].map((label, index) => (
+          <button aria-pressed={index === 1 ? 'true' : 'false'}>{label}</button>
+        ))}
+      </div>
+    </div>
+    <section class="br-section" id="cabins" tabindex="-1" aria-labelledby="br-cab-title">
+      <span class="br-over">01 / Los refugios</span>
+      <h3 id="br-cab-title">Elige tu cabaña</h3>
+      <p>Dos maneras de habitar el bosque. La misma calma al cerrar la puerta.</p>
+      <div class="cabinSelect" role="group" aria-label="Selecciona tu cabaña">
+        {cabins.map((cabin, index) => (
+          <button class="br-card" data-cabin={cabin.name}
+              data-guests={cabin.guests} data-room={cabin.room} aria-pressed={index === 0 ? 'true' : 'false'}>
+            <span class="br-card-top"><span class="br-over">Cabaña 0{index + 1}</span><span class="br-mark" aria-hidden="true"><Icon name="check" /></span></span>
+            <strong>{cabin.name}</strong><em>{cabin.tag}</em>
+            <span class="br-card-text">{cabin.text}</span>
+            <span class="br-spec">{cabin.guests} huéspedes · {cabin.room}<br/>{cabin.extras}</span>
+            <span class="br-select"><span class="br-off">Seleccionar</span><span class="br-on">Seleccionada</span><Icon name="arr" /></span>
+          </button>
+        ))}
+      </div>
+    </section>
+    <section class="br-section br-dark" id="bruma-experiencia" tabindex="-1" aria-labelledby="br-exp-title">
+      <span class="br-over">02 / Rituales de la sierra</span>
+      <h3 id="br-exp-title">La experiencia</h3>
+      <div class="br-rituals">
+        {rituals.map(([icon, title, text]) => (
+          <article><Icon name={icon} /><h4>{title}</h4><p>{text}</p></article>
+        ))}
+      </div>
+    </section>
+    <section class="br-section br-location" id="bruma-ubicacion" tabindex="-1" aria-labelledby="br-loc-title">
+      <div>
+        <span class="br-over">03 / Ubicación</span><h3 id="br-loc-title">Rumbo a Santiago</h3>
+        <p>Deja atrás la ciudad y toma la Carretera Nacional hacia Santiago, Nuevo León. Desde allí, el camino sube entre laderas y pinos.</p>
+        <span class="br-distance"><Icon name="time" /> A unos 60 minutos de Monterrey</span>
+      </div>
+      <figure class="br-map">
+        <svg viewBox="0 0 320 165" role="img" aria-label="Croquis ilustrativo de Monterrey a Bruma por Santiago">
+          <defs>
+            <filter id="br-relieve" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feDiffuseLighting in="SourceAlpha" surfaceScale="1.2" diffuseConstant=".85" lighting-color="#f5edcc">
+                <feDistantLight azimuth="225" elevation="48"/>
+              </feDiffuseLighting>
+              <feComposite in2="SourceAlpha" operator="in"/>
+            </filter>
+          </defs>
+          <g fill="none" stroke="#b3b69a" stroke-width="1.5" filter="url(#br-relieve)">
+            {Array.from({ length: 12 }, (_, index) => <path d={`M${95 + index * 13} -8 q-76 52 6 77 t-16 107`} />)}
+          </g>
+          <path d="M38 31 Q57 94 119 99 T240 125 L270 77" fill="none" stroke="#985336" stroke-width="3" stroke-dasharray="4 4"/>
+          <g fill="#2b4739" stroke="none">
+            <circle cx="38" cy="31" r="5"/><circle cx="173" cy="110" r="4"/><circle cx="270" cy="77" r="6"/>
+            <text x="51" y="31">Monterrey</text><text x="127" y="140">Santiago</text><text x="236" y="57">Bruma</text>
+          </g>
+        </svg>
+        <figcaption>Croquis ilustrativo · Sin escala</figcaption>
+      </figure>
+    </section>
+    <section class="br-section br-stay" id="bruma-contacto" tabindex="-1" aria-labelledby="br-contact-title">
+      <span class="br-over">04 / Contacto y reservas</span><h3 id="br-contact-title">Planea tu escapada</h3>
+      <p>Prueba una estancia en Bruma. Es una demo: no se envían solicitudes ni se realizan reservas.</p>
+      <div class="br-planner">
+        <div>
+          <span class="br-over">Tu refugio</span>
+          <p id="cabinInfo" aria-live="polite">{cabins[0].name} · Hasta {cabins[0].guests} huéspedes</p>
+          <button class="br-edit" data-br-go="cabins">Cambiar cabaña</button>
+        </div>
+        <label>Noches
+          <select id="br-nights">
+            {[1, 2, 3, 4].map(nights => (
+              <option value={nights}>{nights} {nights === 1 ? 'noche' : 'noches'}</option>
+            ))}
+          </select>
+        </label>
+        <button class="br-book" id="br-preview">Ver mi estancia</button>
+      </div>
+      <p id="br-result" role="status"></p>
+    </section>
+    <div class="br-footer" role="contentinfo">
+      <div><span class="br-brand">Bruma</span><p>Un respiro entre montañas.</p></div>
+      <div class="br-foot-links">{links.slice(1).map(([label, id])=><button data-br-go={id}>{label}</button>)}</div>
+      <div class="br-credit">
+        <small>Sitio de demostración de NITHOS</small>
+        <button data-talk="web">Quiero una página web <Icon name="go" /></button>
+      </div>
+    </div>
+  </div>
+</dialog>

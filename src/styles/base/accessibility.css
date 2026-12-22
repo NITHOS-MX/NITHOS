@@ -1,0 +1,30 @@
+/* Preferencias del sistema y pausa manual. Se aplican al final para cubrir también las animaciones de las demos. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+:root.still *,
+:root.still *::before,
+:root.still *::after {
+  transition-duration: 0s !important;
+  animation: none !important;
+}
+
+@media (forced-colors: active) {
+  h1 em,
+  h2 em {
+    -webkit-text-fill-color: currentColor;
+  }
+  a,
+  button {
+    border: 1px solid ButtonText;
+  }
+  #space {
+    display: none;
+  }
+}

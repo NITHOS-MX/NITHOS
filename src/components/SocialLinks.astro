@@ -1,0 +1,32 @@
+---
+import { faWhatsapp, faInstagram, faFacebookF, faYoutube, faGithub, faTiktok, faXTwitter } from '@fortawesome/free-brands-svg-icons';
+
+// Añadir únicamente las direcciones oficiales de NITHOS cuando estén disponibles.
+const networks = [
+  { name: 'WhatsApp', icon: faWhatsapp, url: '' },
+  { name: 'Instagram', icon: faInstagram, url: '' },
+  { name: 'Facebook', icon: faFacebookF, url: '' },
+  { name: 'YouTube', icon: faYoutube, url: '' },
+  { name: 'GitHub', icon: faGithub, url: '' },
+  { name: 'TikTok', icon: faTiktok, url: '' },
+  { name: 'X', icon: faXTwitter, url: '' },
+];
+---
+<div class="socials" role="group" aria-label="Redes sociales de NITHOS">
+  {networks.map(({ name, icon, url }) => {
+    const [width, height, , , paths] = icon.icon;
+    const Tag = url ? 'a' : 'button';
+    const attrs = url
+      ? { href: url, target: '_blank', rel: 'noopener noreferrer' }
+      : { type: 'button' as const, disabled: true };
+    const label = url ? name : name + ' · Próximamente';
+    return (
+      <Tag {...attrs} aria-label={label} title={label}>
+        <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true"
+          data-credit="Font Awesome Free by Fonticons, Inc. https://fontawesome.com/license/free · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/">
+          {[paths].flat().map(path => <path d={path} />)}
+        </svg>
+      </Tag>
+    );
+  })}
+</div>

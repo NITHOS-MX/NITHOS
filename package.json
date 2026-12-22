@@ -1,0 +1,38 @@
+{
+  "name": "nithos-com-mx",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portafolio web de NITHOS en Astro con demostraciones interactivas",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NITHOS-MX/NITHOS.git"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "verify": "npm run build && npm test && npm run check",
+    "test": "node --test scripts/test.mjs scripts/models.test.mjs",
+    "test:contact": "node scripts/browser.mjs --contact",
+    "test:browser": "node scripts/browser.mjs",
+    "test:services": "node scripts/browser.mjs --services",
+    "test:scroll": "node scripts/browser.mjs --scroll",
+    "test:views": "node scripts/browser.mjs --views",
+    "test:paint": "node scripts/first-paint.mjs",
+    "test:city": "node scripts/city-view.mjs",
+    "test:interaction": "node scripts/interaction.mjs",
+    "compare:views": "node scripts/compare-views.mjs"
+  },
+  "dependencies": {
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.34.5",
+    "typescript": "^5.6.0"
+  }
+}

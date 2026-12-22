@@ -1,0 +1,129 @@
+/* Valores iniciales para el documento. Se cargan antes de los componentes para que cada uno pueda especializarlos. */
+* {
+  box-sizing: border-box;
+}
+body,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+a,
+ol,
+ul,
+dd,
+dl,
+button,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+body {
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+}
+button,
+input,
+select,
+textarea,
+a {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+button:disabled {
+  cursor: default;
+}
+button:disabled:not([data-requires-js]) {
+  opacity: 0.58;
+}
+a {
+  text-decoration: none;
+}
+a,
+button,
+input[type="range"],
+summary {
+  touch-action: manipulation;
+}
+textarea,
+select {
+  max-width: 100%;
+}
+svg {
+  display: inline-block;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  width: 1.16em;
+  height: 1.16em;
+}
+button,
+a,
+summary {
+  transition:
+    background-color 0.28s,
+    color 0.28s,
+    box-shadow 0.35s var(--ease),
+    transform 0.36s var(--ease),
+    border-color 0.28s;
+}
+button svg,
+a svg {
+  transition: transform 0.34s var(--ease);
+}
+button:active:not(:disabled),
+.btn:active {
+  transform: scale(0.975);
+}
+
+/* Un componente con display flex o grid no debe volver visible un panel que está cerrado. */
+[hidden] {
+  display: none !important;
+}
+::selection {
+  background: #2959c8;
+  color: #fff;
+}
+
+/* El enlace de salto aparece al recibir foco. Conservarlo en el documento permite alcanzarlo mediante Tab. */
+.sr,
+.defs,
+.skip:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip:focus-visible {
+  position: fixed;
+  z-index: 400;
+  left: 20px;
+  top: 14px;
+  background: #12388b;
+  padding: 12px 16px;
+}
+:focus-visible {
+  outline: 3px solid #98deff;
+  outline-offset: 4px;
+}
+section:focus {
+  outline: 0;
+}

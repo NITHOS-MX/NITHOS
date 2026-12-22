@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import ServiceChoice from './ServiceChoice.astro';
+import ServiceExamples from './ServiceExamples.astro';
+import services from '../data/services.json';
+---
+<section id="servicios" class="section" aria-labelledby="svcHead">
+  <div class="wrap">
+    <div class="intro">
+      <p class="kicker"><i><Icon name="star" /></i>Servicios</p>
+      <h2 id="svcHead">¿Qué necesita <em>tu empresa?</em></h2>
+      <p class="serviceGuide">Elige un servicio y prueba cómo funciona con datos de ejemplo.</p>
+    </div>
+    <noscript>
+      <p class="offlineText">Para probar los ejemplos, abre este archivo en tu navegador con JavaScript activado.</p>
+    </noscript>
+    <div class="serve">
+      <div id="serviceNav">
+        {services.map((service, index) => <ServiceChoice {service} {index} />)}
+      </div>
+      {/* services.js mueve este único panel a la fila activa en móvil.
+          Así conserva las selecciones al cambiar el tamaño de la ventana. */}
+      <ServiceExamples />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,179 @@
+/* La tarjeta completa es un botón. La imagen se recorta en .cover y el texto queda fuera de la transformación. */
+#proyectos {
+  background: linear-gradient(180deg, transparent, #0a1531a0 52%, transparent);
+}
+
+/* minmax(0, 1fr) deja que ambas columnas se encojan por debajo del tamaño intrínseco de sus imágenes. */
+.gallery {
+  margin-top: clamp(35px, 4.3vw, 64px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 2.65vw, 59px);
+}
+.project {
+  display: block;
+  text-align: left;
+  position: relative;
+  min-width: 0;
+  align-self: start;
+}
+.project span,
+.project strong {
+  display: block;
+}
+.project .cover {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.66;
+  border-radius: var(--radius);
+  isolation: isolate;
+  box-shadow: 0 22px 65px -21px #01040c9e;
+  background: #0d1f45;
+}
+.project .cover::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+  border: 1px solid #b7c9f332;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color 0.3s;
+}
+.lodgeArt {
+  position: absolute;
+  inset: 0;
+}
+.lodgeArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lodgeArt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, #2a141567, transparent 100%);
+}
+.bruma {
+  z-index: 1;
+  font:
+    italic 400 clamp(3.8rem, 6vw, 7rem)/1 Georgia,
+    serif;
+  color: #fff8e6;
+  text-shadow: 0 1px 30px #2c13186b;
+  letter-spacing: -0.067em;
+  position: absolute;
+  left: 12%;
+  top: 43%;
+}
+.bruma span {
+  font:
+    700 0.15em/1.4 var(--font-body),
+    Arial;
+  letter-spacing: 0.27em;
+  text-align: center;
+  margin-top: 11px;
+}
+#sampleArt {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.project .cover,
+#sampleArt,
+.lodgeArt {
+  will-change: transform;
+}
+#sampleArt,
+.lodgeArt {
+  transition: transform 0.98s var(--ease);
+}
+.project:hover .cover::after {
+  border-color: #b6d6ff92;
+}
+.project:hover #sampleArt,
+.project:hover .lodgeArt {
+  transform: scale(1.05);
+}
+.project .demoStamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #041022ed;
+  border-radius: 999px;
+  border: 1px solid #639ef4b0;
+  color: #ecf6ff;
+  font:
+    700 0.9rem/1.2 var(--font-body),
+    Arial;
+  padding: 15px 22px;
+  z-index: 1;
+  box-shadow: 0 0 32px #164de86e;
+}
+.demoStamp svg {
+  width: 1em;
+  height: 1em;
+  color: #9ed4ff;
+}
+.project .category,
+.project .link {
+  display: inline-flex;
+  align-items: center;
+}
+.category svg {
+  width: 18px;
+  height: 18px;
+}
+.caption {
+  padding: 26px 0 0 2px;
+  color: var(--steel);
+  font-size: var(--read);
+  text-wrap: pretty;
+}
+.caption strong {
+  font-size: clamp(1.36rem, 2.05vw, 2.25rem);
+  margin: 10px 0 7px;
+}
+.caption .link {
+  margin-top: 8px;
+}
+.project:focus-visible {
+  border-radius: 22px;
+}
+
+@media (max-width: 940px) {
+  .category {
+    font-size: 0.73rem;
+  }
+}
+
+@media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 30px;
+  }
+  .project .cover {
+    aspect-ratio: 1.78;
+  }
+  .project .demoStamp {
+    font-size: 0.841rem;
+    padding: 12px 18px;
+  }
+  .caption {
+    padding-top: 18px;
+  }
+  .caption strong {
+    margin: 6px 0 5px;
+  }
+  .bruma {
+    font-size: clamp(3.3rem, 11vw, 5rem);
+  }
+  .project .caption .link {
+    margin-top: 7px;
+  }
+}

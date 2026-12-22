@@ -1,0 +1,15 @@
+---
+import DialogHeader from './DialogHeader.astro';
+---
+<dialog id="confirm" aria-labelledby="question" aria-describedby="confirmMsg">
+  <DialogHeader closeLabel="Cancelar">
+    <h2 id="question">¿Limpiar el formulario?</h2>
+  </DialogHeader>
+  <div class="modalBody">
+    <p id="confirmMsg"></p>
+    <div class="actions">
+      <button class="btn soft" data-close>Cancelar</button>
+      <button id="accept" class="link">Borrar</button>
+    </div>
+  </div>
+</dialog>

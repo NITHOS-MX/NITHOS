@@ -1,0 +1,357 @@
+/* Simulaciones dentro del acordeón. Se comparten cabecera y acciones. Cada ejemplo añade solo sus controles particulares. */
+#serviceVisual {
+  min-width: 0;
+  color: #e9f2ff;
+  background:
+    radial-gradient(ellipse at 100% 0, #1a397055, transparent 56%),
+    linear-gradient(145deg, #0e1e3c, #071126 72%);
+  border: 1px solid #80acfc45;
+  border-radius: 22px;
+  padding: 0 clamp(20px, 2.1vw, 34px) 26px;
+  box-shadow:
+    inset 0 1px #c2dfff0d,
+    0 18px 46px #0002;
+  font-size: clamp(0.93rem, 1.08vw, 1.08rem);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.sampleHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 69px;
+}
+.sampleLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a1cbff;
+  text-transform: uppercase;
+  font:
+    700 0.72rem/1.3 var(--font-label),
+    Arial,
+    sans-serif;
+  letter-spacing: 0.15em;
+}
+.sampleLabel::before {
+  content: "";
+  background: #84c8ff;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #4d99ff;
+}
+#hologram {
+  width: 124px;
+  height: 70px;
+  pointer-events: none;
+  margin-right: -10px;
+}
+.closed .sampleLabel {
+  visibility: hidden;
+}
+#mini h4 {
+  font-size: clamp(1.35rem, 1.73vw, 1.82rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: white;
+  text-wrap: balance;
+}
+#mini :is(p, label) {
+  color: #c3d2e9;
+  margin-top: 9px;
+  font-size: inherit;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+#mini small {
+  display: block;
+  color: var(--steel);
+  font-size: 0.82rem;
+  font-weight: 400;
+  margin-top: 9px;
+  line-height: 1.4;
+}
+#mini button {
+  min-height: 44px;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+#mini button:focus-visible,
+#mini select:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.sampleOptions,
+#appointments {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 7px;
+  margin-top: 16px;
+}
+.sampleOptions button,
+#appointments button,
+.sampleQuantity button {
+  border: 1px solid #79a7fa52;
+  background-color: #14284c85;
+  border-radius: 11px;
+  color: #cee1ff;
+}
+#mini button:not(:disabled, [aria-disabled="true"]):hover {
+  border-color: #84bdff;
+  background-color: #1c4081;
+  color: white;
+}
+.sampleOptions [aria-pressed="true"] {
+  background: #183e80;
+  border-color: #83bcff;
+  box-shadow:
+    0 0 15px #215fc32b,
+    inset 0 -2px #93c6ff;
+  color: white;
+}
+.sampleAction,
+.sampleUndo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  width: 100%;
+  border-radius: 30px;
+  margin-top: 16px;
+}
+.sampleAction {
+  background: #b4d6ff;
+  color: #071736;
+  border: 1px solid transparent;
+}
+#mini .sampleAction:enabled:hover {
+  color: #041435;
+  background-color: #e0efff;
+}
+.sampleUndo {
+  margin-top: 8px;
+  color: #afd1ff;
+}
+.sampleAction svg,
+.sampleUndo svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.sampleCabin {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 15px;
+  min-height: clamp(150px, 12vw, 198px);
+  color: #fff9ed;
+  font-size: 0.86rem;
+  background:
+    linear-gradient(90deg, #170f0fbd, transparent 92%),
+    linear-gradient(0deg, #050817e8, transparent 72%),
+    url(/images/scene-3.webp) center 60% / cover;
+}
+.sampleCabin strong {
+  font:
+    italic 2.05rem/1.1 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+
+/* Dos columnas con mínimo cero permiten que los textos largos se ajusten sin ensanchar el panel. */
+#appointments {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#appointments button {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  padding: 13px 15px;
+}
+#appointments strong {
+  font-size: 1.15rem;
+}
+#appointments span {
+  color: #93efd0;
+  font-size: 0.82rem;
+}
+#appointments button[aria-disabled="true"] {
+  cursor: default;
+  background: #050c1a77;
+  color: #aab9d4;
+  border-color: var(--line);
+}
+#appointments [aria-disabled="true"] span {
+  color: inherit;
+}
+#appointments button.reserved {
+  color: #fff;
+  border-color: #83bcff;
+  background: #163775;
+}
+.sampleResult,
+.salesTotal,
+.sampleLedger {
+  margin-top: 16px;
+  border-radius: 14px;
+  background: #040d1e87;
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+}
+.sampleResult,
+.salesTotal {
+  display: grid;
+  gap: 4px;
+  font-size: 0.92rem;
+  color: #bfd0ea;
+}
+.sampleResult strong,
+.salesTotal strong {
+  color: #fff;
+  font-size: 1.08rem;
+}
+.sampleLedger {
+  padding-block: 2px;
+}
+.sampleLedger > div,
+.salesTotal > div,
+.sampleQuantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sampleLedger > div {
+  padding: 8px 0;
+  font-size: 0.92rem;
+}
+.sampleLedger > div + div {
+  border-top: 1px solid var(--line);
+}
+#mini .sampleLedger small {
+  color: #ffbf89;
+  margin: 0;
+}
+.sampleLedger .excluded b {
+  color: #ffc29c;
+  text-decoration: line-through;
+}
+.salesTotal {
+  margin-top: 10px;
+}
+.salesTotal strong {
+  color: #98eacc;
+}
+.sampleQuantity {
+  margin-top: 16px;
+}
+.sampleQuantity > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sampleQuantity output {
+  min-width: 32px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  text-align: center;
+}
+#mini .sampleQuantity button {
+  width: 44px;
+  font-size: 1.3rem;
+}
+.syncLedger > div {
+  justify-content: flex-start;
+  padding-block: 12px;
+}
+.syncLedger svg {
+  color: var(--sky);
+}
+.syncLedger b {
+  color: #a8d3ff;
+  margin-left: auto;
+  text-align: right;
+}
+#mini #dailyTime {
+  margin-top: 16px;
+}
+#minutesSpent {
+  margin-top: 9px;
+}
+
+@media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  #serviceVisual {
+    margin: 0 0 16px 10px;
+    padding: 0 15px 15px;
+    border-radius: 17px;
+  }
+  .sampleHead {
+    height: 55px;
+  }
+  #hologram {
+    width: 96px;
+    height: 54px;
+  }
+  #mini h4 {
+    font-size: 1.28rem;
+  }
+  #mini .sampleUndo {
+    padding-inline: 4px;
+  }
+  .sampleCabin {
+    min-height: 140px;
+    padding: 14px;
+  }
+  .sampleCabin strong {
+    font-size: 1.78rem;
+  }
+  .sampleLedger {
+    padding-inline: 11px;
+  }
+  #appointments button {
+    padding: 11px 10px;
+  }
+  #appointments {
+    gap: 7px;
+  }
+  #mini .sampleOptions button {
+    font-size: 0.85rem;
+  }
+  #mini select {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 375px) {
+  #serviceVisual {
+    margin-left: 4px;
+    padding-inline: 11px;
+  }
+  .sampleLedger > div,
+  #appointments span {
+    font-size: 0.79rem;
+  }
+  .syncLedger svg {
+    display: none;
+  }
+  .sampleOptions {
+    gap: 5px;
+  }
+  #mini .sampleOptions button {
+    font-size: 0.8rem;
+  }
+  .salesTotal {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+  .salesTotal strong {
+    font-size: 0.95rem;
+  }
+}

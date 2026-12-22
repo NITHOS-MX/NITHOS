@@ -1,0 +1,52 @@
+[
+  {
+    "icon": "site",
+    "title": "Páginas web",
+    "subtitle": "Facilita el primer contacto.",
+    "description": "Diseñamos sitios que muestran lo que ofreces y permiten pedir una cotización desde el celular.",
+    "topic": "web",
+    "action": "Hablar de mi sitio web",
+    "example": "Quiero una página web donde mis clientes puedan conocer mis servicios y solicitar una cotización desde su celular.",
+    "label": "Página web"
+  },
+  {
+    "icon": "system",
+    "title": "Software a medida",
+    "subtitle": "Organiza citas, ventas e inventario.",
+    "description": "Creamos sistemas que se adaptan a tu operación, desde una agenda compartida hasta el seguimiento de pedidos.",
+    "topic": "app",
+    "action": "Definir mi sistema",
+    "example": "Necesito un sistema para consultar los horarios libres y reservar citas sin duplicarlas.",
+    "label": "Software a medida"
+  },
+  {
+    "icon": "bolt",
+    "title": "Automatización",
+    "subtitle": "Agiliza reportes y avisos.",
+    "description": "Automatizamos tareas repetitivas como detectar ventas duplicadas, generar reportes y enviar avisos.",
+    "topic": "auto",
+    "action": "Automatizar una tarea",
+    "example": "Hoy preparo mi reporte de ventas en varias hojas. Quiero obtener el total del día sin repetir registros.",
+    "label": "Automatización"
+  },
+  {
+    "icon": "link",
+    "title": "Conexión de sistemas",
+    "subtitle": "Sincroniza ventas y existencias.",
+    "description": "Conectamos tus herramientas para que cada venta actualice el inventario y avise al equipo de envíos.",
+    "topic": "link",
+    "action": "Conectar mis sistemas",
+    "example": "Quiero que los datos que registro en un sistema se actualicen en el otro automáticamente.",
+    "label": "Conexión de sistemas"
+  },
+  {
+    "icon": "talk",
+    "title": "Asesoría y soporte",
+    "subtitle": "Identifica qué mejorar primero.",
+    "description": "Evaluamos tus herramientas, priorizamos mejoras y acompañamos a tu equipo durante la implementación.",
+    "topic": "help",
+    "action": "Solicitar asesoría",
+    "example": "Me gustaría revisar las herramientas que usa mi equipo y decidir qué conviene mejorar primero.",
+    "label": "Asesoría y soporte"
+  }
+]

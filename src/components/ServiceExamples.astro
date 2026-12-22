@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+
+// Cada data-example corresponde a un topic del catálogo. El panel «closed»
+// explica cómo pedir orientación cuando no hay ningún servicio seleccionado.
+const appointmentTimes = ['09:00', '10:30', '12:00', '13:30'];
+const durations = [
+  { minutes: 15, label: '15 min' },
+  { minutes: 30, label: '30 min' },
+  { minutes: 60, label: '1 h' },
+  { minutes: 120, label: '2 h' },
+];
+---
+<aside id="serviceVisual" aria-label="Prueba el servicio seleccionado">
+  <div class="sampleHead">
+    <span class="sampleLabel">Simulación</span>
+    <canvas aria-hidden="true" id="hologram"></canvas>
+  </div>
+  <div id="mini">
+    <div data-example="web">
+      <h4>Elige una cabaña en Bruma</h4>
+      <p>¿Cuántas personas viajan? Elige el tamaño del grupo para encontrar una cabaña a tu medida.</p>
+      <div class="sampleOptions" id="party" role="group" aria-label="Número de huéspedes">
+        {[1, 2, 3, 4].map(guests => (
+          <button aria-label={guests === 1 ? '1 huésped' : guests + ' huéspedes'}>{guests}</button>
+        ))}
+      </div>
+      <div class="sampleCabin" role="status">
+        <span>Bruma · Santiago, N.L.</span>
+        <strong id="cabinName"></strong>
+        <span id="cabinSize"></span>
+      </div>
+      <button class="sampleAction" id="visitCabin" data-open="website" aria-haspopup="dialog">
+        <span></span><Icon name="go" />
+      </button>
+    </div>
+    <div data-example="app" hidden>
+      <h4>Una agenda para todo el equipo</h4>
+      <p>Elige una hora libre para Ana. Al reservarla, nadie más podrá tomar ese turno.</p>
+      <div id="appointments" role="group" aria-label="Horarios del consultorio">
+        {appointmentTimes.map(time =>
+          <button data-slot={time}><strong>{time}</strong><span></span></button>
+        )}
+      </div>
+      <div class="sampleResult" role="status">
+        <strong id="appointmentStatus"></strong><span id="availability"></span>
+      </div>
+      <button id="releaseSlot" class="sampleUndo"><Icon name="replay" /> Cancelar cita de Ana</button>
+    </div>
+    <div data-example="auto" hidden>
+      <h4>Un corte de caja sin duplicados</h4>
+      <p>Se importó dos veces el mismo ticket. Elige un turno y comprueba cuánto cambia el total.</p>
+      <div class="sampleOptions" id="shifts" role="group" aria-label="Turno">
+        <button>Mañana</button><button>Tarde</button>
+      </div>
+      <div class="sampleLedger" id="ledger">
+        {Array.from({ length: 4 }, () => <div><span></span><small></small><b></b></div>)}
+      </div>
+      <div class="salesTotal" role="status"><div><span id="reportLabel"></span><strong id="reportSum"></strong></div><span id="reportNote"></span></div>
+      <button class="sampleAction" id="cleanTickets"><span></span><Icon name="bolt" /></button>
+    </div>
+    <div data-example="link" hidden>
+      <h4>De la tienda al almacén</h4>
+      <p>Simula una venta de termos. El inventario y la lista de envíos se actualizan con el mismo pedido.</p>
+      <div class="sampleQuantity">
+        <b>Termos</b>
+        <div>
+          <button id="removeUnit" aria-label="Quitar un termo">−</button>
+          <output id="units" aria-label="Cantidad de termos"></output>
+          <button id="addUnit" aria-label="Agregar un termo">+</button>
+        </div>
+      </div>
+      <button class="sampleAction" id="sell"></button>
+      <div class="sampleLedger syncLedger" role="status">
+        <div><Icon name="site" />Tienda<b id="shopState"></b></div>
+        <div><Icon name="system" />Almacén<b id="stockState"></b></div>
+        <div><Icon name="link" />Envíos<b id="dispatchState"></b></div>
+      </div>
+      <button class="sampleUndo" id="resetShop"><Icon name="replay" />Reiniciar inventario</button>
+    </div>
+    <div data-example="help" hidden>
+      <h4>¿Qué conviene mejorar primero?</h4>
+      <label for="workTask">Elige una tarea que te quite tiempo</label>
+      <select id="workTask">
+        <option value="responder las mismas preguntas">Resolver dudas</option>
+        <option value="coordinar citas por mensajes">Agendar citas</option>
+        <option value="copiar ventas a un reporte">Reportar ventas</option>
+        <option value="actualizar el inventario a mano">Actualizar inventario</option>
+      </select>
+      <p id="dailyTime">¿Cuánto tiempo le dedicas al día?</p>
+      <div class="sampleOptions" id="minutesSpent" role="group" aria-labelledby="dailyTime">
+        {durations.map(({ minutes, label }) => (
+          <button data-minutes={minutes}>{label}</button>
+        ))}
+      </div>
+      <div class="sampleResult" role="status"><strong id="monthlyTime"></strong><span id="nextAction"></span></div>
+      <button id="prepareAdvice" class="sampleAction">Preparar mi consulta <Icon name="go" /></button>
+      <small>Podrás editar el mensaje antes de enviarlo.</small>
+    </div>
+    <div data-example="closed" hidden>
+      <h4>¿Tienes otra idea?</h4>
+      <p>Cuéntanos cómo trabajas y qué te gustaría cambiar.</p>
+      <button data-talk="help" class="sampleAction">Pedir orientación <Icon name="go" /></button>
+    </div>
+  </div>
+</aside>

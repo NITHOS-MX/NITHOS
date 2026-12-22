@@ -1,0 +1,144 @@
+/* El botón combina estructura (.btn) y aspecto (.blue, .bare o .soft). Las diferencias propias de la portada viven en home.css. */
+.headCTA,
+.btn {
+  border-radius: 999px;
+  justify-content: center;
+  line-height: 1.3;
+  position: relative;
+  white-space: nowrap;
+  font-weight: 700;
+  gap: 0.78em;
+}
+.headCTA svg,
+.link svg,
+.bare svg {
+  width: 1.03em;
+  height: 1.03em;
+  stroke-width: 2;
+}
+.headCTA:hover svg,
+.link:hover svg,
+.bare:hover svg,
+.project:hover .link svg,
+.story:hover > svg {
+  transform: translate(2px, -2px);
+}
+.actions {
+  gap: 26px;
+  flex-wrap: wrap;
+  margin-top: clamp(24px, 4svh, 44px);
+}
+.btn {
+  min-height: clamp(54px, 6.68svh, 66px);
+  font-size: clamp(0.965rem, 1.08vw, 1.125rem);
+  padding: 0 27px;
+  gap: 15px;
+  letter-spacing: -0.013em;
+}
+
+/* La superficie se configura en --primary-button. El brillo normal y el de hover se controlan por separado. */
+.blue {
+  background: var(--primary-button);
+  box-shadow:
+    0 0 30px #124dff50,
+    inset 0 1px #bcd6ff9c,
+    inset 0 0 0 1px #689bfca6;
+  color: #fff;
+}
+.blue:hover {
+  box-shadow:
+    0 4px 38px #175aff85,
+    inset 0 0 0 1px #94bcff,
+    inset 0 12px 30px #618fff94;
+  transform: translateY(-2px);
+}
+.bare {
+  padding-inline: 4px;
+  gap: 11px;
+  background: none;
+}
+.bare svg {
+  color: var(--sky);
+}
+.bare::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: 17%;
+  width: calc(100% - 8px);
+  height: 1px;
+  background: #a2ceff;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.32s var(--ease);
+}
+.bare:hover::after {
+  transform: scaleX(1);
+}
+.link,
+.subtle {
+  color: #9fcbff;
+  min-height: 44px;
+  gap: 9px;
+  font-size: clamp(0.94rem, 1.05vw, 1.1rem);
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+}
+.link:hover,
+.subtle:hover,
+.project:hover .link {
+  color: #fff;
+}
+.soft {
+  font-size: 0.93rem;
+  border: 1px solid var(--line2);
+  box-shadow: inset 0 1px 12px #4a74cd19;
+  background: #0a1835;
+  min-height: 46px;
+  padding-inline: 21px;
+}
+.soft:hover {
+  background: #12285b;
+  border-color: var(--sky);
+}
+.subtle {
+  color: var(--steel);
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+.subtle,
+.link {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+summary {
+  cursor: pointer;
+}
+.project .link,
+.story > svg {
+  color: #b5d9ff;
+}
+:is(.choice button, .btn, .project, .story):active:not(:disabled) {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+@media (max-width: 1080px) {
+  .btn {
+    font-size: 0.963rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .btn {
+    padding-inline: 20px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.project, .story):hover {
+    box-shadow: inset 0 -2px #88bdff8f;
+  }
+}

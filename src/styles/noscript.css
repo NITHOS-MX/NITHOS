@@ -1,0 +1,50 @@
+/* index.astro inserta estas reglas únicamente si JavaScript está deshabilitado. Se conservan los enlaces y el formulario nativo. */
+#space #planetPoster .stillPlanet {
+  background-image: url(/images/scene-6.webp);
+}
+#spin,
+#sound,
+#pause,
+.burger,
+#suggest,
+#resetForm,
+#reviewMessage,
+#serviceVisual,
+#restart,
+[data-talk],
+footer .footerBase button,
+.demoStamp,
+.serviceAction,
+.choice small,
+.guides .minute,
+.story > svg {
+  display: none !important;
+}
+#serviceNav .detail[hidden] {
+  display: block !important;
+}
+#serviceNav .choice .detail {
+  margin: 0;
+}
+.serve,
+.contactGrid {
+  display: block;
+}
+.project,
+.choice h3 button,
+.story {
+  pointer-events: none;
+}
+.choice h3 button {
+  padding-bottom: 10px;
+}
+#inicio .foreground {
+  pointer-events: auto;
+}
+#contacto .join {
+  height: 30px;
+}
+.offlineText {
+  color: #b2d2ff;
+  margin: 30px auto;
+}

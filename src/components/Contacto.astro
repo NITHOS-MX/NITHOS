@@ -1,0 +1,88 @@
+---
+import services from '../data/services.json';
+import Icon from './Icon.astro';
+---
+<section id="contacto" aria-labelledby="contactHead">
+  <div class="join"><canvas id="hands" aria-hidden="true"></canvas></div>
+  <div class="wrap contactGrid">
+    <div class="intro">
+      <p class="kicker"><i><Icon name="star" /></i>Contacto</p>
+      <h2 id="contactHead">Hablemos de<br/><em>tu proyecto.</em></h2>
+      <p class="lead">Cuéntanos qué quieres lograr. Nuestro equipo revisará tu solicitud y te contactará por correo para definir el siguiente paso.</p>
+      <div class="consult">
+        <Icon name="time" />
+        <p><strong>Primera consulta sin costo</strong>Hasta 45 minutos para revisar tu idea.</p>
+      </div>
+    </div>
+    {/* Netlify procesa estas marcas en el HTML compilado. La vista previa se genera en el navegador. */}
+    <form id="message" name="contacto" method="POST"
+      data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="requestTitle">
+      <input type="hidden" name="subject" value="NITHOS · Nueva solicitud de consulta" />
+      <p hidden><label>Deja este campo vacío <input name="bot-field" autocomplete="off" tabindex="-1" /></label></p>
+      <div class="requestHead">
+        <h3 id="requestTitle">Solicita una consulta</h3>
+        <button type="button" id="resetForm"><Icon name="replay" /> Limpiar</button>
+      </div>
+      <p class="requiredNote">Los campos con <span>*</span> son obligatorios.</p>
+      <fieldset id="requestFields">
+        <legend class="sr">Datos de contacto y proyecto</legend>
+        <div class="fields">
+          <div>
+            <label for="who">Nombre completo <span>*</span></label>
+            <input id="who" name="nombre" maxlength="100" required autocomplete="name"
+              placeholder="Tu nombre y apellido" aria-describedby="whoError" />
+            <p id="whoError" class="fieldError" hidden></p>
+          </div>
+          <div>
+            <label for="company">Empresa</label>
+            <input id="company" name="empresa" maxlength="120" autocomplete="organization"
+              placeholder="Nombre de tu empresa" />
+          </div>
+          <div>
+            <label for="email">Correo electrónico <span>*</span></label>
+            <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" autocapitalize="none"
+              placeholder="nombre@empresa.com" aria-describedby="emailError" />
+            <p id="emailError" class="fieldError" hidden></p>
+          </div>
+          <div>
+            <label for="phone">WhatsApp</label>
+            <input id="phone" name="whatsapp" type="tel" maxlength="26" autocomplete="tel"
+              placeholder="+52 81 0000 0000" aria-describedby="phoneError" />
+            <p id="phoneError" class="fieldError" hidden></p>
+          </div>
+          <div>
+            <label for="theme">Servicio de interés <span>*</span></label>
+            <select id="theme" name="servicio" required aria-describedby="themeError">
+              <option value="" selected disabled>Elige un servicio</option>
+              {services.map(({ topic, label, example }) => (
+                <option value={topic} data-example={example}>{label}</option>
+              ))}
+              <option value="alert">Alertas y reportes</option>
+              <option value="other">Otro proyecto</option>
+            </select>
+            <p id="themeError" class="fieldError" hidden></p>
+          </div>
+          <div>
+            <label for="budget">Presupuesto <small>(MXN)</small></label>
+            <input id="budget" name="presupuesto-mxn" type="text" inputmode="numeric" maxlength="24" placeholder="Por definir" aria-describedby="budgetError" />
+            <p id="budgetError" class="fieldError" hidden></p>
+          </div>
+        </div>
+        <div class="fieldRow">
+          <label for="idea">Tu proyecto <span>*</span></label>
+          <button type="button" class="link" id="suggest">Usar ejemplo <Icon name="plus" /></button>
+        </div>
+        <textarea id="idea" name="proyecto" rows="4" maxlength="1000" required
+          aria-describedby="ideaError fieldNote" placeholder="¿Qué necesitas resolver y cómo lo haces hoy?"></textarea>
+        <p id="ideaError" class="fieldError" hidden></p>
+        <p id="fieldNote" role="status"></p>
+        <div class="actions">
+          <button type="submit" class="btn blue"><span>Solicitar consulta</span> <Icon name="arr" /></button>
+          <button type="button" id="reviewMessage" aria-haspopup="dialog" aria-controls="preview" class="subtle">Revisar mensaje</button>
+        </div>
+      </fieldset>
+      <p class="requestNote">Usaremos tus datos para atender esta solicitud.</p>
+      <p id="sendStatus" role="status" tabindex="-1" aria-atomic="true"></p>
+    </form>
+  </div>
+</section>

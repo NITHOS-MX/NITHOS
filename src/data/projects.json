@@ -1,0 +1,26 @@
+[
+  {
+    "variant": "lodge",
+    "dialog": "website",
+    "category": "Página web",
+    "icon": "site",
+    "title": "Bruma · Cabañas en Santiago",
+    "description": "Compara las cabañas y planea una estancia en la sierra.",
+    "action": "Visitar Bruma",
+    "image": "/images/scene-3.webp",
+    "width": 1280,
+    "height": 810
+  },
+  {
+    "variant": "routes",
+    "dialog": "demo",
+    "category": "Software a medida",
+    "icon": "code",
+    "title": "Alertas de retrasos",
+    "description": "Simula un retraso y decide cuándo debe recibir una alerta tu equipo.",
+    "action": "Probar las alertas",
+    "image": "/images/alertas-preview.webp",
+    "width": 1254,
+    "height": 756
+  }
+]

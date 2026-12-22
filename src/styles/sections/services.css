@@ -1,0 +1,242 @@
+/* Acordeón. Los botones conservan el foco y el estado expandido se expresa con .active y aria-expanded en el HTML. */
+#servicios {
+  padding-top: calc(var(--pad) * 0.94);
+  background: radial-gradient(ellipse 44% 53% at 75% 56%, #14338247, transparent);
+}
+
+/* El margen de desplazamiento evita que la cabecera tape el servicio enlazado desde el pie. */
+.serve,
+.choice h3 button {
+  scroll-margin-top: 16px;
+}
+.serve {
+  display: grid;
+  grid-template-columns: 1fr 0.98fr;
+  gap: 6%;
+  margin-top: clamp(41px, 4.52vw, 77px);
+  align-items: center;
+}
+.serviceGuide {
+  max-width: 53ch;
+  margin-top: 1rem;
+  color: var(--steel);
+  font-size: var(--read);
+}
+
+/* --entry va de 0 a 1. Sin valor explícito, el respaldo 1 deja el contenido totalmente visible. */
+.choice {
+  border-top: 1px solid var(--line);
+  position: relative;
+  opacity: calc(0.46 + 0.54 * var(--entry, 1));
+  transition:
+    opacity 220ms ease-out,
+    background-color 300ms,
+    box-shadow 320ms;
+}
+.choice:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.choice.active {
+  background-color: #356dc513;
+  box-shadow: inset 2px 0 #8ac3ff;
+}
+.choice:focus-within,
+.choice:hover {
+  opacity: 1;
+}
+.choice h3 {
+  font-size: clamp(1.18rem, 1.83vw, 2rem);
+  letter-spacing: -0.034em;
+  translate: 0 calc(12px * (1 - var(--entry, 1)));
+  transition: translate 240ms ease-out;
+}
+.choice h3 button {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  padding: clamp(19px, 1.9vw, 33px) 12px;
+  width: 100%;
+  gap: clamp(12px, 1.2vw, 22px);
+  color: #d7e3f8;
+  letter-spacing: inherit;
+}
+.choice h3 button > svg {
+  color: #86adf3;
+  width: 1.01em;
+  height: 1.01em;
+  transition:
+    color 260ms,
+    filter 300ms,
+    transform 320ms var(--ease);
+}
+.serviceAction {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 8px 12px;
+  font:
+    700 0.84rem/1.3 var(--font-body),
+    Arial,
+    sans-serif;
+  white-space: nowrap;
+  letter-spacing: 0;
+  color: #b6d8ff;
+  background-color: #2556ae29;
+  border: 1px solid #649df68c;
+  border-radius: 100px;
+  transition:
+    color 250ms,
+    border-color 250ms,
+    background-color 250ms,
+    box-shadow 300ms;
+}
+.serviceAction svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+.choice:not(.active) .hideService,
+.choice.active .showService {
+  display: none;
+}
+.choice.active .serviceAction {
+  color: #b5cbea;
+  background-color: transparent;
+  border-color: var(--line2);
+}
+.choice.active .serviceAction svg {
+  transform: rotate(45deg);
+}
+.choice.active h3 button,
+.choice h3 button:is(:hover, :focus-visible) {
+  color: #fff;
+}
+.choice.active h3 button > svg,
+.choice h3 button:is(:hover, :focus-visible) > svg {
+  color: #a9d8ff;
+  filter: drop-shadow(0 0 9px #1e61ff);
+}
+.choice h3 button:is(:hover, :focus-visible) {
+  background-color: #487fdb14;
+}
+.choice h3 button:is(:hover, :focus-visible) .serviceAction {
+  background-color: #2455a8a8;
+  border-color: #89bbff;
+  box-shadow: 0 0 18px #246af52b;
+  color: white;
+}
+.choice .detail {
+  margin: -5px 0 0;
+  padding: 0 3.5% 19px calc(12px + clamp(12px, 1.2vw, 22px) + clamp(1.18rem, 1.83vw, 2rem));
+  color: var(--steel);
+  font-size: var(--read);
+  text-wrap: pretty;
+}
+.detail .link {
+  margin-top: 7px;
+}
+.choice small {
+  display: none;
+}
+#serviceNav,
+#servicios {
+  overflow-anchor: none;
+}
+
+@media (max-width: 1080px) {
+  .serve {
+    gap: 4%;
+  }
+}
+
+@media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  .serve {
+    display: block;
+    margin-top: 0;
+  }
+  .choice h3 {
+    font-size: 1.26rem;
+  }
+  .choice h3 button {
+    padding: 19px 0;
+    gap: 13px;
+  }
+  .choice .detail {
+    padding-right: 0;
+    padding-bottom: 14px;
+    font-size: 0.965rem;
+    padding-left: calc(1.26rem + 13px);
+  }
+  .choice .link {
+    margin-top: 6px;
+  }
+  #servicios .intro {
+    margin-bottom: 23px;
+  }
+  #servicios {
+    padding-bottom: calc(var(--pad) * 0.77);
+  }
+  .choice small {
+    display: block;
+    color: #afc0db;
+    font-size: 0.878rem;
+    letter-spacing: 0;
+    line-height: 1.46;
+    font-weight: 400;
+    margin-top: 6px;
+  }
+  .choice.active small {
+    display: none;
+  }
+  .choice .serviceTitle {
+    flex: 1;
+  }
+  .choice.active h3 button {
+    padding-inline-start: 9px;
+  }
+  .choice.active .detail {
+    padding-inline-start: calc(1.26rem + 22px);
+  }
+  .serviceAction {
+    font-size: 0.78rem;
+    padding: 7px 9px;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 450px) {
+  .serviceAction {
+    font-size: 0.74rem;
+    padding: 7px 8px;
+  }
+  .serviceAction svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .choice h3 {
+    font-size: 1.144rem;
+  }
+  .choice small {
+    font-size: 0.832rem;
+  }
+  .choice h3 button {
+    gap: 11px;
+  }
+  .choice .detail {
+    padding-left: calc(1.144rem + 11px);
+  }
+}
+
+@media (max-width: 340px) {
+  .choice h3 button {
+    gap: 10px;
+  }
+  .choice h3 {
+    font-size: 1.07rem;
+  }
+}

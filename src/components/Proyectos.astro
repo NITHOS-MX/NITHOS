@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import projects from '../data/projects.json';
+---
+<section id="proyectos" class="section" aria-labelledby="projectHead">
+  <div class="wrap">
+    <div class="intro side">
+      <div>
+        <p class="kicker"><i><Icon name="star" /></i>Proyectos</p>
+        <h2 id="projectHead">Explora <em>las demos.</em></h2>
+      </div>
+      <p>Elige una cabaña en la sierra o gestiona entregas desde un mapa. Ambos proyectos usan datos ficticios.</p>
+    </div>
+    <div class="gallery">
+      {projects.map(project => (
+        <button
+          disabled data-requires-js
+          class:list={['project', project.variant]}
+          data-open={project.dialog}
+          aria-controls={project.dialog}
+          aria-haspopup="dialog"
+        >
+          {/* Las portadas se decodifican antes del scroll. Conservamos las
+              dimensiones intrínsecas para evitar saltos durante su carga. */}
+          <span class="cover" aria-hidden="true">
+            {project.variant === 'lodge' ? (
+              <Fragment>
+                <span class="lodgeArt">
+                  <img src={project.image} alt="" width={project.width} height={project.height}
+                    decoding="async" fetchpriority="low" />
+                </span>
+                <span class="bruma">Bruma<span> C A B A Ñ A S</span></span>
+              </Fragment>
+            ) : (
+              <Fragment>
+                <img id={project.variant === 'routes' ? 'sampleArt' : undefined}
+                  src={project.image} alt="" width={project.width} height={project.height}
+                  decoding="async" fetchpriority="low" />
+                <span class="demoStamp"><Icon name="play" /> Demo de software</span>
+              </Fragment>
+            )}
+          </span>
+          <span class="caption">
+            <span class="category"><Icon name={project.icon} /> {project.category}</span>
+            <strong>{project.title}</strong>
+            <span>{project.description}</span>
+            <span class="link">{project.action} <Icon name="go" /></span>
+          </span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

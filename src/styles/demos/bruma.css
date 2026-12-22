@@ -1,0 +1,590 @@
+/* Sitio de demostración dentro de #website. Aquí se definen su paleta clara, controles, paisajes y adaptaciones móviles. */
+.webSky > div {
+  background-size: cover;
+  opacity: 0;
+  background-position: 60% 64%;
+  transition: opacity 0.86s;
+}
+.webView {
+  position: relative;
+  isolation: isolate;
+  background: #242438;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #fff8e6;
+}
+.webSky,
+.webSky > div,
+.webSky::after {
+  position: absolute;
+  inset: 0;
+}
+.webSky {
+  z-index: -1;
+}
+.webSky::after {
+  content: "";
+}
+.webView[data-light="0"] .webSky > div:first-child,
+.webView[data-light="1"] .webSky > div:nth-child(2),
+.webView[data-light="2"] .webSky > div:last-child {
+  opacity: 1;
+}
+#toCabins {
+  background: #fff6e6;
+  color: #211c18;
+  padding: 12px 21px;
+  border-radius: 4px;
+  font:
+    700 0.92rem/1.3 var(--font-body),
+    sans-serif;
+}
+#toCabins svg {
+  margin-left: 10px;
+}
+.timePicker {
+  align-self: flex-end;
+  border-radius: 50px;
+  padding: 3px;
+  border: 1px solid #fff7d255;
+}
+.timePicker button {
+  padding: 6px 17px;
+  border-radius: 50px;
+  font-size: 0.84rem;
+  min-height: 40px;
+}
+.timePicker [aria-pressed="true"] {
+  background: #fff5df;
+  color: #241923;
+}
+
+/* El tema se hereda solo dentro del diálogo para que el contraste de la demo sea independiente de la portada. */
+#website {
+  --pine: #193c32;
+  --cream: #f5f1e5;
+  --clay: #a35535;
+  --br-serif: Georgia, "Times New Roman", serif;
+  width: min(96vw, 1240px);
+  color-scheme: light;
+  background: var(--cream);
+  color: var(--pine);
+  font-family: var(--font-body), Arial, sans-serif;
+  border: 1px solid #aba68f;
+  border-radius: 14px;
+}
+.br-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 24px);
+  padding: 12px 3%;
+  background: #142f28;
+  color: var(--cream);
+}
+.br-brand {
+  font: italic 2.2rem/0.95 var(--br-serif);
+  letter-spacing: -0.065em;
+}
+.br-brand span {
+  display: block;
+  font:
+    700 0.53rem/1.8 var(--font-body),
+    sans-serif;
+  letter-spacing: 0.32em;
+}
+.br-nav,
+.br-foot-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+.br-nav {
+  margin: 0 auto;
+}
+.br-nav button,
+.br-foot-links button {
+  min-height: 40px;
+  font-size: 0.82rem;
+}
+.br-nav button:hover,
+.br-foot-links button:hover,
+.br-credit button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.br-place,
+.br-distance {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+.br-book {
+  background: #eedfbb;
+  color: #243b2d;
+  border-radius: 3px;
+  padding: 11px 18px;
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+.br-close {
+  min-width: 38px;
+  min-height: 40px;
+  border: 1px solid #b0b9a875;
+  border-radius: 5px;
+}
+.br-page {
+  scrollbar-color: #859081 var(--cream);
+}
+#website .webView {
+  justify-content: center;
+  height: clamp(380px, 56vh, 590px);
+  padding: 30px 7%;
+}
+#website .webSky::after {
+  background:
+    linear-gradient(90deg, #101d18cc, transparent 76%),
+    linear-gradient(0deg, #0b1c19a3, transparent 32%);
+}
+.br-over {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.br-hero-copy h2 {
+  margin: 15px 0 25px;
+  font: 400 clamp(3.5rem, 6.7vw, 6.5rem)/0.98 var(--br-serif);
+  letter-spacing: -0.055em;
+  color: #fff7e7;
+}
+.br-hero-copy em {
+  font-style: italic;
+  color: #f2dfbd;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  padding: 0;
+}
+.br-caption {
+  position: absolute;
+  bottom: 27px;
+  left: 7%;
+  color: #fff5df;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+}
+#website .timePicker {
+  position: absolute;
+  bottom: 18px;
+  right: 4%;
+  background: #14251ee0;
+}
+#website .br-section {
+  display: block;
+  padding: clamp(42px, 6vw, 80px) 7%;
+}
+#website .br-section > .br-over,
+.br-location .br-over {
+  color: var(--clay);
+}
+#website .br-section h3 {
+  font: 400 clamp(2.4rem, 4.5vw, 4.3rem)/1.05 var(--br-serif);
+  letter-spacing: -0.05em;
+  margin: 10px 0 13px;
+}
+#website .br-section p {
+  font-size: 0.96rem;
+  color: #4a584d;
+  margin: 0;
+  max-width: 63ch;
+}
+#website #cabins {
+  background: var(--cream);
+  color: var(--pine);
+  background-image: linear-gradient(140deg, #fffdf6a1, transparent 58%);
+}
+
+/* Las tarjetas de Pino y Encino comparten altura. aria-pressed controla el borde y el símbolo de selección. */
+.cabinSelect {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 29px;
+}
+.br-card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  color: var(--pine);
+  background: #fffcf3;
+  border: 1px solid #c6c6af;
+  border-radius: 6px;
+  padding: clamp(20px, 3vw, 36px);
+}
+.br-card[aria-pressed="true"] {
+  border-color: #32674e;
+  box-shadow: inset 0 0 0 1px #32674e;
+  background: #e7eddf;
+}
+.br-card:hover {
+  border-color: var(--pine);
+}
+.br-card-top,
+.br-select,
+.br-credit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.br-mark {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #737e70;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.br-mark svg,
+.br-on {
+  display: none;
+}
+[aria-pressed="true"] > .br-card-top .br-mark {
+  background: var(--pine);
+  color: white;
+}
+.br-card[aria-pressed="true"] :is(.br-on, .br-mark svg) {
+  display: inline;
+}
+.br-card[aria-pressed="true"] .br-off {
+  display: none;
+}
+.br-card strong {
+  margin-top: 18px;
+  font: 400 3.1rem/1 var(--br-serif);
+  letter-spacing: -0.055em;
+}
+.br-card em {
+  margin: 6px 0 14px;
+  font: italic 1.15rem var(--br-serif);
+}
+.br-card-text,
+.br-spec {
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.br-card-text {
+  flex: 1;
+}
+.br-spec {
+  margin: 15px 0;
+  font-weight: 700;
+}
+.br-select {
+  border-top: 1px solid #8b998a70;
+  padding-top: 13px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.br-dark,
+.br-footer {
+  color: #f5f1e5;
+  background: var(--pine);
+}
+#website .br-dark > .br-over {
+  color: #e5bf91;
+}
+.br-rituals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 30px;
+}
+.br-rituals article {
+  border-top: 1px solid #ffffff42;
+  padding: 20px 0 0;
+}
+.br-rituals svg {
+  color: #e5bf91;
+  width: 24px;
+  height: 24px;
+}
+.br-rituals h4 {
+  font: 400 1.5rem var(--br-serif);
+  margin: 16px 0 6px;
+}
+#website .br-rituals p,
+#website .br-footer p {
+  color: #d8dfd3;
+}
+#website .br-location {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.br-distance {
+  margin-top: 18px;
+  font-weight: 700;
+}
+.br-map {
+  padding: 12px;
+  border: 1px solid #bcbfa9;
+  background: #e3e5d5;
+  border-radius: 4px;
+}
+.br-map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.br-map text {
+  font:
+    700 11px var(--font-body),
+    sans-serif;
+}
+.br-map figcaption {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.br-stay {
+  background: #e9dfcd;
+  background-image: linear-gradient(118deg, #fff4d940, transparent 62%);
+}
+
+/* flex-wrap permite que la estancia y el selector de noches pasen a otra línea cuando falta ancho. */
+.br-planner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  border-top: 1px solid #a7a993;
+  margin-top: 24px;
+  padding-top: 20px;
+}
+.br-planner > div {
+  margin-right: auto;
+}
+.br-edit {
+  text-decoration: underline;
+  font-size: 0.8rem;
+  min-height: 32px;
+}
+.br-planner label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.75rem;
+}
+.br-planner select {
+  color: var(--pine);
+  background: var(--cream);
+  border: 1px solid #818a78;
+  border-radius: 3px;
+  padding: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.br-planner .br-book {
+  background: var(--pine);
+  color: var(--cream);
+}
+#website #br-result:not(:empty) {
+  margin-top: 16px;
+  font-weight: 700;
+}
+.br-footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 26px;
+  padding: 35px 7% 20px;
+}
+.br-credit {
+  grid-column: 1/-1;
+  padding-top: 15px;
+  border-top: 1px solid #ffffff42;
+  flex-wrap: wrap;
+}
+.br-credit button {
+  font-size: 0.9rem;
+  padding-block: 8px;
+}
+
+/* Cada fotograma del paisaje incorpora su luz. El selector de hora cambia la opacidad de las capas mediante data-light. */
+#website .webSky > div:nth-child(1) {
+  background-image:
+    linear-gradient(118deg, transparent 30%, #ffe8b71d 66%, transparent 88%),
+    url(/images/scene-4.webp);
+}
+#website .webSky > div:nth-child(2) {
+  background-image:
+    radial-gradient(ellipse at 77% 52%, #ffc28129, transparent 45%),
+    url(/images/scene-3.webp);
+}
+#website .webSky > div:nth-child(3) {
+  background-image:
+    linear-gradient(155deg, transparent 28%, #a5c5ff13 61%, transparent 80%),
+    url(/images/scene-5.webp);
+}
+.br-dark {
+  background-image: radial-gradient(ellipse at 80% 0%, #94af8b21, transparent 68%);
+}
+.br-head,
+.br-footer {
+  box-shadow: inset 0 1px #e1dab726;
+}
+.br-nav button,
+.br-foot-links button,
+.br-credit button {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+.br-book,
+#toCabins,
+.br-card {
+  box-shadow:
+    inset 0 1px #fffff080,
+    0 2px 4px #162c231c;
+}
+.br-select :is(.br-off, .br-on) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#website .timePicker button:not([aria-pressed="true"]) {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+#website :is(button, select):focus-visible {
+  outline: 2px solid #fff8e6;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px #294738;
+}
+#website button:active:not(:disabled) {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+:root.still #website button:active:not(:disabled) {
+  transform: none;
+}
+
+@media (max-width: 880px) {
+  .br-place {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  #website {
+    width: 96vw;
+  }
+  .br-head {
+    flex-wrap: wrap;
+    gap: 3px 9px;
+    padding: 9px 4% 0;
+  }
+  .br-head .br-brand {
+    margin-right: auto;
+    font-size: 1.8rem;
+  }
+  .br-nav {
+    order: 1;
+    flex: 1 0 100%;
+    justify-content: space-between;
+    gap: 0;
+    border-top: 1px solid #ffffff25;
+    margin-top: 5px;
+  }
+  .br-nav button {
+    font-size: 0.74rem;
+  }
+  #website .webView {
+    height: 420px;
+  }
+  .br-caption {
+    display: none;
+  }
+  .cabinSelect,
+  .br-rituals,
+  #website .br-location,
+  .br-footer {
+    grid-template-columns: 1fr;
+  }
+  #website .br-location {
+    gap: 22px;
+  }
+  .br-rituals {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 570px) {
+  .webSky > div {
+    background-position: 59% 50%;
+  }
+  .timePicker {
+    align-self: center;
+  }
+  .timePicker button {
+    padding-inline: 13px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #website :is(.br-book, .br-close, #toCabins, .br-card):hover {
+    box-shadow:
+      inset 0 0 0 1px currentColor,
+      0 4px 10px #112b2330;
+  }
+  #website .timePicker button[aria-pressed="false"]:hover,
+  .br-close:hover {
+    background-color: #f8edcc24;
+  }
+}
+
+@media (pointer: coarse) {
+  #website
+    :is(
+      .br-close,
+      .br-book,
+      .br-edit,
+      .br-nav button,
+      .br-foot-links button,
+      .timePicker button,
+      select
+    ) {
+    min-height: 44px;
+  }
+  .br-close {
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #website .webSky > div {
+    transition: none;
+  }
+  #website button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  #website :is(button, select):focus-visible {
+    outline-color: Highlight;
+  }
+  #website button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .br-map g[filter] {
+    filter: none;
+    stroke: CanvasText;
+  }
+}

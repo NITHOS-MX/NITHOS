@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { navigation } from '../data/navigation';
+
+interface Props {
+  placement: 'header' | 'footer';
+}
+const inHeader = Astro.props.placement === 'header';
+// El pie ya tiene enlaces propios para Inicio y el catálogo de servicios.
+const links = navigation.filter(({ id }) => inHeader || !['inicio', 'servicios'].includes(id));
+---
+{links.map(({ id, label }) => (
+  <a
+    href={`#${id}`}
+    class={inHeader && id === 'contacto' ? 'navContact' : undefined}
+    aria-current={inHeader && id === 'inicio' ? 'location' : undefined}
+  >{label}{id === 'contacto' && <Fragment> <Icon name="go" /></Fragment>}</a>
+))}

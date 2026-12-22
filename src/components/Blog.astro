@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import articles from '../data/articles.json';
+---
+<section id="blog" class="section" aria-labelledby="blogHead">
+  <div class="wrap">
+    <div class="intro">
+      <p class="kicker"><i><Icon name="star" /></i>Blog</p>
+      <h2 id="blogHead">Guías para <em>tu empresa.</em></h2>
+    </div>
+    <div class="guides">
+      {articles.map(article => (
+        <button disabled data-requires-js class="story" data-story={article.id} aria-haspopup="dialog" aria-controls="article">
+          <span class="thumb" aria-hidden="true"><Icon name={article.icon} /></span>
+          <span><small>{article.category}</small><strong>{article.title}</strong></span>
+          <span class="minute">{article.duration}</span>
+          <Icon name="go" />
+        </button>
+      ))}
+    </div>
+    {/* Astro escapa los textos. El navegador guarda cada fragmento sin mostrarlo
+        hasta que articles.js lo copia dentro del diálogo compartido. */}
+    {articles.map(article => (
+      <template
+        id={`story-${article.id}`}
+        data-action={article.action}
+        data-topic={article.topic}
+        data-dialog={article.dialog}
+      >
+        <p>{article.intro}</p>
+        {article.sections.map(({ heading, body }) => (
+          <Fragment>
+            <h3>{heading}</h3>
+            <p>{body}</p>
+          </Fragment>
+        ))}
+      </template>
+    ))}
+  </div>
+</section>

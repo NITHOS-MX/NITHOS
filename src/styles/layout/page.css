@@ -1,0 +1,234 @@
+/* Geometría y tipografía compartidas. Las secciones definen sus detalles y conservan estas reglas como punto de partida. */
+/* Dos márgenes fluidos hasta alcanzar 1510 px de contenido. margin-inline centra el espacio sobrante. */
+.wrap {
+  margin-inline: auto;
+  width: min(100% - var(--gutter) * 2, 1510px);
+}
+main,
+footer,
+header {
+  position: relative;
+}
+#stardust {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.rail,
+nav,
+.tools,
+.ico,
+.headCTA,
+.kicker,
+.kicker i,
+.actions,
+.heroBase,
+.place,
+.descend,
+.flex,
+.modalHead,
+.modalHead h2,
+.endDemo,
+.switch,
+.labIntro,
+.timePicker,
+.consult,
+.presets,
+.routesTest,
+.rule > div,
+.fieldRow {
+  display: flex;
+  align-items: center;
+}
+.btn,
+.link,
+.subtle {
+  display: inline-flex;
+  align-items: center;
+}
+.kicker {
+  font:
+    700 clamp(0.72rem, 0.85vw, 0.9rem)/1.3 var(--font-label),
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+  gap: 14px;
+  color: var(--sky);
+}
+.kicker i {
+  width: 47px;
+  flex: none;
+  gap: 0;
+  position: relative;
+  height: 18px;
+  color: #a1ccff;
+}
+.kicker i svg {
+  filter: drop-shadow(0 0 6px #438aff);
+  height: 16px;
+  width: 16px;
+}
+.kicker i::after {
+  content: "";
+  height: 1px;
+  margin-left: -2px;
+  flex: 1;
+  background: linear-gradient(90deg, #7dbaff, #2456cf);
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.052em;
+}
+h1 em,
+h2 em {
+  color: #83b5ff;
+  font-style: normal;
+  background: linear-gradient(102deg, #b4dfff, #80b4ff 36%, #548bff 76%, #537cff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0 0.065em 0.09em 0;
+}
+.lead,
+.side > p {
+  font-size: clamp(1.07rem, 1.35vw, 1.37rem);
+  color: #c0cce1;
+  line-height: 1.62;
+  letter-spacing: 0.002em;
+  text-wrap: pretty;
+}
+.section {
+  padding-block: var(--pad);
+  position: relative;
+}
+.section .wrap {
+  position: relative;
+}
+#servicios::before,
+#nosotros::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.26;
+  background: radial-gradient(ellipse 58% 52% at 15% 28%, #20337788, transparent);
+}
+.section h2,
+#contacto h2 {
+  font-size: clamp(2.6rem, 4.35vw, 5.05rem);
+  line-height: 1.14;
+  margin: 19px 0 0;
+  letter-spacing: -0.049em;
+  text-wrap: balance;
+  word-spacing: 0.024em;
+}
+.side {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.side > p {
+  max-width: 28rem;
+  width: 37%;
+  font-size: var(--read);
+  padding-bottom: 3px;
+}
+.category,
+.story small {
+  font:
+    700 0.77rem/1.4 var(--font-label),
+    Arial;
+  color: var(--sky);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  gap: 10px;
+}
+.caption strong,
+.steps h3 {
+  color: #fff;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.who .lead,
+#contacto .lead {
+  margin: 25px 0;
+  max-width: 460px;
+  font-size: clamp(1.03rem, 1.26vw, 1.25rem);
+}
+#contacto h2 {
+  font-size: clamp(3rem, 5.8vw, 6.1rem);
+  word-spacing: 0.03em;
+}
+
+/* Este lienzo sigue el documento. #stardust, en cambio, se queda fijo respecto a la ventana. */
+#bridge {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+#servicios,
+#proyectos,
+#nosotros,
+#blog {
+  scroll-margin-top: calc(var(--pad) * -0.39);
+}
+
+@media (max-width: 940px) {
+  .who h2 {
+    font-size: 2.35rem;
+  }
+}
+
+@media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  .section h2,
+  #contacto h2,
+  .who h2 {
+    font-size: clamp(2.28rem, 7.1vw, 3.55rem);
+    margin-top: 16px;
+    line-height: 1.11;
+  }
+  .intro .kicker {
+    font-size: 0.715rem;
+    gap: 11px;
+  }
+  .side {
+    display: block;
+  }
+  .side > p {
+    width: 100%;
+    margin-top: 18px;
+    padding: 0;
+  }
+  .who .lead,
+  #contacto .lead {
+    margin: 20px 0;
+    max-width: 100%;
+  }
+  #servicios,
+  #proyectos,
+  #nosotros,
+  #blog {
+    scroll-margin-top: -30px;
+  }
+}
+
+@media (max-width: 390px) {
+  .section h2,
+  #contacto h2 {
+    font-size: 2.15rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .intro .kicker {
+    font-size: 0.68rem;
+  }
+}

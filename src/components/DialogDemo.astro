@@ -1,0 +1,88 @@
+---
+import DialogHeader from './DialogHeader.astro';
+import Icon from './Icon.astro';
+---
+<dialog id="demo" class="wide" aria-labelledby="demoTitle">
+  <DialogHeader closeLabel="Cerrar demo">
+    <h2 id="demoTitle"><Icon name="code" /> Demo de software <small>Datos ficticios</small></h2>
+  </DialogHeader>
+  <div class="modalBody">
+    <div class="lab">
+      <div class="labIntro">
+        <div>
+          <h3>Alertas de retrasos</h3>
+          <p>Elige un pedido y simula tráfico o un cambio de ruta. El sistema te avisará si el retraso supera el límite que definiste.</p>
+        </div>
+        <button id="resetDemo" class="link"><Icon name="replay" /> Reiniciar</button>
+      </div>
+      <div class="labGrid">
+        <div class="mapGroup">
+          {/* Los lienzos son decorativos. Los botones y el selector permiten
+              recorrer los mismos pedidos con teclado y lector de pantalla. */}
+          <div id="mapFrame">
+            <canvas id="geo" aria-hidden="true"></canvas>
+            <div id="stops" role="group" aria-label="Rutas en el mapa"></div>
+            <canvas id="assembly" aria-hidden="true"></canvas>
+          </div>
+          <div class="rule">
+            <div>
+              <label for="threshold">Avisar si el retraso supera</label>
+              <output id="minutes" for="threshold">15 min</output>
+            </div>
+            <input type="range" min="0" max="45" step="1" value="15" id="threshold" />
+            <div class="presets" role="group" aria-label="Límites rápidos">
+              {[5, 15, 30].map(minutes => (
+                <button data-limit={minutes} aria-pressed={minutes === 15 ? 'true' : undefined}>
+                  {minutes} min
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="labInfo">
+          <div class="flex">
+            <b id="noticeCount"></b>
+            <div class="switch" role="group" aria-label="Modo de revisión">
+              <button id="automatic" aria-pressed="true">Automático</button>
+              <button id="manual" aria-pressed="false">Manual</button>
+            </div>
+          </div>
+          <label for="shipment">Elige un pedido</label>
+          <select id="shipment"></select>
+          <div class="schedules">
+            <p>Hora prevista<b id="due"></b></p>
+            <p>Llegada<b id="eta"></b></p>
+            <p>Retraso<b id="late"></b></p>
+          </div>
+          <div id="simOutcome" role="status" aria-atomic="true"></div>
+          <div class="routesTest">
+            <button aria-pressed="false" id="traffic">Tráfico +15 min</button>
+            <button aria-pressed="false" id="alternate">Otra ruta −10 min</button>
+          </div>
+          <button id="review" class="link" hidden>Revisar pedido <Icon name="check" /></button>
+        </div>
+      </div>
+      <details id="tableDemo">
+        <summary>Comparar los seis pedidos</summary>
+        <div class="tableFilters">
+          <select aria-label="Filtrar por estado" id="filter">
+            <option value="all">Todos los estados</option>
+            <option value="alert">Con aviso</option>
+            <option value="moving">En camino</option>
+            <option value="done">Entregados</option>
+          </select>
+          <select aria-label="Filtrar por destino" id="zone">
+            <option value="">Todos los destinos</option>
+          </select>
+          <button class="link" id="unfilter">Quitar filtros</button>
+        </div>
+        <p id="filteredInfo" role="status"></p>
+        <div class="listDemo"></div>
+      </details>
+      <div class="endDemo">
+        <p>Puedes aplicar esta idea a citas, pagos o inventario.</p>
+        <button class="link" data-talk="alert">Quiero un sistema para mi negocio <Icon name="go" /></button>
+      </div>
+    </div>
+  </div>
+</dialog>

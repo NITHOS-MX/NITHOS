@@ -1,0 +1,74 @@
+[
+  {
+    "id": "0",
+    "icon": "site",
+    "category": "Páginas web",
+    "title": "¿Qué busca un cliente al entrar a tu sitio web?",
+    "duration": "1 min",
+    "intro": "Un cliente que abre tu sitio desde el celular necesita saber qué ofreces, si puedes atenderlo y cómo contactarte.",
+    "sections": [
+      {
+        "heading": "¿Qué ofrece tu empresa?",
+        "body": "Si tienes un taller, escribe «Reparación de frenos en Guadalupe». Así se entiende tu especialidad y a quién puedes atender."
+      },
+      {
+        "heading": "¿Cómo trabaja tu equipo?",
+        "body": "Muestra un ejemplo de trabajo que tengas permiso de publicar. Cuenta qué necesitaba el cliente y qué hiciste por él."
+      },
+      {
+        "heading": "¿Cómo puede contactarte?",
+        "body": "Dale una acción concreta, como «Pedir una cotización». Pídele a alguien que abra tu página en su teléfono y encuentre ese botón sin ayuda."
+      }
+    ],
+    "action": "Quiero una página web",
+    "topic": "web"
+  },
+  {
+    "id": "1",
+    "icon": "bolt",
+    "category": "Automatización",
+    "title": "¿Qué tarea conviene automatizar primero?",
+    "duration": "1 min",
+    "intro": "Piensa en el cierre del viernes. Exportas las ventas, comparas dos listas y envías el total. ¿En qué paso pierdes más tiempo?",
+    "sections": [
+      {
+        "heading": "Registra una semana de trabajo",
+        "body": "Apunta cada vez que repites la tarea y cuánto tardas. Anota también cuándo tienes que corregir errores."
+      },
+      {
+        "heading": "Busca una regla clara",
+        "body": "Si el mismo folio aparece dos veces, podrías pedir al sistema que lo marque para revisarlo. Así evitas borrar una venta válida por error."
+      },
+      {
+        "heading": "Prueba a pequeña escala",
+        "body": "Compara un cierre automático con el que preparaste a mano. Si los totales coinciden, revisa qué pasa con una devolución o un registro incompleto."
+      }
+    ],
+    "action": "Quiero automatizar una tarea",
+    "topic": "auto"
+  },
+  {
+    "id": "2",
+    "icon": "alert",
+    "category": "Software a medida",
+    "title": "¿Cuándo vale la pena activar una alerta de retraso?",
+    "duration": "1 min",
+    "intro": "Imagina dos pedidos. Uno lleva 10 minutos de retraso en Santa Catarina. El otro lleva 30 en García. Si solo tienes tiempo para una llamada, ¿a quién le marcas?",
+    "sections": [
+      {
+        "heading": "Define cuándo vale la pena intervenir",
+        "body": "Si llamas al superar 15 minutos, el sistema solo necesita avisarte del pedido de García."
+      },
+      {
+        "heading": "Decide qué sucede en el límite",
+        "body": "Con un límite de 15 minutos, el equipo recibe el primer aviso en el minuto 16."
+      },
+      {
+        "heading": "Revisa qué pasó después",
+        "body": "Si tu equipo ignora las alertas, pregúntale qué información le faltó para actuar. Prueba otra regla y compara lo que cambia."
+      }
+    ],
+    "action": "Abrir la demo de software",
+    "dialog": "demo"
+  }
+]

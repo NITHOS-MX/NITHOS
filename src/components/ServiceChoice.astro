@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import type services from '../data/services.json';
+
+interface Props {
+  index: number;
+  service: (typeof services)[number];
+}
+const { index, service } = Astro.props;
+const expanded = index === 0;
+const panelId = `explain${index}`;
+---
+<div class:list={['choice', { active: expanded }]}>
+  <h3>
+    <button disabled data-requires-js id={`svc${index}`} aria-expanded={expanded ? 'true' : 'false'} aria-controls={panelId}>
+      <Icon name={service.icon} />
+      <span class="serviceTitle">{service.title}<small>{service.subtitle}</small></span>
+      <span class="serviceAction" aria-hidden="true">
+        <span class="showService">Ver detalles</span>
+        <span class="hideService">Cerrar</span>
+        <Icon name="plus" />
+      </span>
+    </button>
+  </h3>
+  <div id={panelId} class="detail" hidden={!expanded}>
+    <p>{service.description}</p>
+    <button data-talk={service.topic} class="link">{service.action} <Icon name="go" /></button>
+  </div>
+</div>

@@ -1,0 +1,302 @@
+/* Pie de página. El aislamiento mantiene el horizonte decorativo detrás de los enlaces y dentro del pie. */
+.siteFooter {
+  isolation: isolate;
+  overflow: clip;
+  color: #d1dff4;
+  background:
+    radial-gradient(ellipse at 21% 100%, #13388763, transparent 60%),
+    linear-gradient(180deg, #07142e80, #040a197a);
+}
+.siteFooter::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #5678b063 20%,
+    #8abaff73,
+    #5678b063 80%,
+    transparent
+  );
+}
+.footerMain {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr 0.78fr auto;
+  gap: clamp(24px, 4vw, 78px);
+  align-items: start;
+  padding-block: clamp(54px, 5.4vw, 88px) 28px;
+}
+.footerWordmark {
+  display: inline-flex;
+  align-items: flex-start;
+  min-height: 44px;
+  font:
+    400 clamp(2rem, 3.45vw, 3.9rem)/1.1 var(--font-brand),
+    Arial,
+    sans-serif;
+  letter-spacing: 0.1em;
+  color: white;
+}
+.footerWordmark svg {
+  color: #92c3ff;
+  width: 0.45em;
+  height: 0.45em;
+  filter: drop-shadow(0 0 9px #3985ff);
+}
+.footerWordmark:hover svg {
+  transform: rotate(90deg);
+}
+.footerIdentity p {
+  max-width: 29ch;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.55;
+  margin: 20px 0;
+  text-wrap: balance;
+}
+.footerLocation,
+.footerBase,
+.footerBase button,
+.footerLinks a {
+  display: flex;
+  align-items: center;
+}
+.footerLocation {
+  color: #9bb6df;
+  font-size: 0.9rem;
+  gap: 8px;
+}
+.footerLocation svg,
+.footerLinks svg,
+.footerBase svg {
+  color: #92beff;
+}
+.footerLinks h2 {
+  margin: 5px 0 17px;
+  color: #9fc4ff;
+  font:
+    700 0.76rem/1.4 var(--font-label),
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.footerLinks a,
+.footerBase button {
+  gap: 8px;
+  width: fit-content;
+  min-height: 38px;
+  line-height: 1.4;
+}
+.footerLinks a {
+  font-size: clamp(0.93rem, 1.09vw, 1.06rem);
+}
+.footerLinks a:hover,
+.footerBase button:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-color: #8fbaff;
+}
+.footerLinks a:hover svg {
+  transform: translate(2px, -2px);
+}
+.footerUp {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid #80aff390;
+  background: #173c741f;
+  color: #cae3ff;
+  box-shadow: inset 0 0 16px #3170e82b;
+}
+.footerUp svg {
+  transform: rotate(180deg);
+  width: 23px;
+  height: 23px;
+}
+.footerUp:hover {
+  color: white;
+  border-color: #a0c6ff;
+  background-color: #24509e70;
+}
+.footerUp:hover svg {
+  transform: translateY(-3px) rotate(180deg);
+}
+
+/* --sun alinea el arco, el resplandor y la estrella. Se redefine para móviles sin recalcular cada capa. */
+.footerHorizon {
+  --sun: 23%;
+  height: clamp(42px, 4.4vw, 76px);
+  position: relative;
+  pointer-events: none;
+  z-index: -1;
+}
+.footerHorizon::before {
+  content: "";
+  position: absolute;
+  width: 230%;
+  height: clamp(250px, 25vw, 410px);
+  top: 63%;
+  left: var(--sun);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, #17429c88 0%, #09183a 12%, #030914 38%);
+  box-shadow:
+    0 -1px 0 #89bffc9c,
+    0 -6px 27px #2869ea48,
+    inset 0 6px 25px #2b67ea4a;
+}
+.footerHorizon::after {
+  content: "";
+  position: absolute;
+  left: var(--sun);
+  top: 63%;
+  width: min(100%, 760px);
+  height: 96px;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(ellipse 45% 3% at center, #ebfaff, #64adffad 23%, transparent 88%),
+    radial-gradient(ellipse closest-side, #4b90ff85, #245cf035 45%, transparent);
+}
+.footerHorizon svg {
+  position: absolute;
+  top: 63%;
+  left: var(--sun);
+  width: 18px;
+  height: 29px;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  filter: drop-shadow(0 0 7px #b0dfff);
+  z-index: 1;
+}
+.footerBase {
+  padding-block: 20px 30px;
+  gap: 32px;
+  color: #bdcde6;
+  font-size: 0.85rem;
+}
+.footerBase small {
+  margin-right: auto;
+  font-size: inherit;
+}
+.footerBase button {
+  min-height: 44px;
+}
+.footerIdentity {
+  min-width: 0;
+}
+.socials {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(5px, 0.65vw, 10px);
+  max-width: 354px;
+  margin-top: 24px;
+}
+.socials :is(button, a) {
+  display: grid;
+  place-items: center;
+  color: #c4dcff;
+  background: #5289ff10;
+  border: 1px solid #9ac1ff40;
+  border-radius: 50%;
+  width: 100%;
+  max-width: 44px;
+  aspect-ratio: 1;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.socials button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.socials a:is(:hover, :focus-visible) {
+  background: #316be8;
+  border-color: #9ac1ff;
+  color: white;
+}
+.socials svg {
+  width: 48%;
+  height: 48%;
+  fill: currentColor;
+  stroke: none;
+}
+
+@media (max-width: 960px) {
+  .footerMain {
+    grid-template-columns: 1.45fr 1fr 0.65fr auto;
+    gap: 18px;
+  }
+  .footerLinks a {
+    min-height: 44px;
+  }
+  .footerUp {
+    width: 46px;
+    height: 46px;
+  }
+  .footerBase {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .footerMain {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 32px 14px;
+    position: relative;
+    padding-block: 42px 12px;
+  }
+  .footerIdentity {
+    grid-column: 1 / -1;
+  }
+  .footerIdentity p {
+    margin: 10px 0 14px;
+  }
+  .footerWordmark {
+    font-size: clamp(1.5rem, 7.2vw, 2.7rem);
+    align-items: center;
+  }
+  .footerWordmark svg {
+    margin-top: -0.65em;
+  }
+  .footerUp {
+    position: absolute;
+    right: 0;
+    top: 41px;
+  }
+  .footerLinks h2 {
+    margin-bottom: 9px;
+  }
+  .footerLinks a {
+    font-size: clamp(0.83rem, 3.6vw, 0.95rem);
+  }
+  .footerLocation {
+    font-size: 0.85rem;
+  }
+  .footerHorizon {
+    --sun: 35%;
+    height: 56px;
+  }
+  .footerHorizon::before {
+    width: 330%;
+  }
+  .footerBase {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.8rem;
+    padding-block: 7px calc(24px + env(safe-area-inset-bottom));
+  }
+  .footerBase small {
+    order: 1;
+    width: 100%;
+    color: #aabbd7;
+    text-wrap: balance;
+  }
+  .footerBase button {
+    gap: 6px;
+  }
+}

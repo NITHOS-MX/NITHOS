@@ -1,0 +1,370 @@
+/* Cabecera fija. El menú móvil usa las mismas anclas que el de escritorio y la clase .open controla su visibilidad. */
+#head {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 21;
+  border-bottom: 1px solid transparent;
+  transition:
+    background 0.33s,
+    border-color 0.33s;
+}
+#head.moved,
+#head.open {
+  background: #030712ea;
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border-color: #829fe428;
+}
+
+/* El progreso crece desde la izquierda con scaleX. Cambiar el origen desplazaría también el extremo de inicio. */
+#reading {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, #153fa5, #4979ff 81%, #b3e2ff);
+  box-shadow: 0 0 9px #4169e1;
+}
+.rail {
+  height: var(--bar);
+  justify-content: space-between;
+  gap: 28px;
+  isolation: isolate;
+}
+.brand {
+  font:
+    400 clamp(1.25rem, 1.73vw, 2rem)/1.1 var(--font-brand),
+    Arial,
+    sans-serif;
+  letter-spacing: 0.139em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+nav {
+  gap: clamp(22px, 2.64vw, 50px);
+  position: relative;
+  padding-left: 3.5vw;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  color: #c3cfe6;
+  position: relative;
+  min-height: 44px;
+  font-size: clamp(0.89rem, 1.02vw, 1.07rem);
+  letter-spacing: 0.01em;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 100%;
+  background: #88c5ff;
+  box-shadow: 0 0 9px 2px #579dffab;
+  transform: translate(-50%) scale(0);
+  transition: transform 0.35s var(--ease);
+}
+nav a[aria-current],
+nav a:hover {
+  color: #fff;
+}
+nav a[aria-current]::after {
+  transform: translate(-50%);
+}
+.tools {
+  gap: 3px;
+}
+.ico {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  justify-content: center;
+  position: relative;
+  color: #e4edff;
+  flex: none;
+}
+.ico:hover {
+  background: #a8c9ff18;
+}
+.ico svg {
+  width: 18px;
+  height: 18px;
+}
+#pause svg {
+  width: 15px;
+}
+.headCTA {
+  margin-left: 16px;
+  font-size: clamp(0.88rem, 1vw, 1.08rem);
+  background: #708be50b;
+  min-height: 46px;
+  border: 1px solid #c2daff82;
+  padding: 0 22px;
+  letter-spacing: 0.003em;
+}
+.headCTA:hover {
+  background: var(--white);
+  color: #081638;
+  border-color: #fff;
+}
+.bars {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  align-items: center;
+  position: relative;
+}
+.bars b {
+  width: 2px;
+  border-radius: 5px;
+  background: currentColor;
+  height: 6px;
+}
+
+/* Cada barra empieza en un punto diferente del ciclo compartido por los dos botones de sonido. */
+.bars b:nth-child(2) {
+  height: 13px;
+  --bar-delay: -0.34s;
+}
+.bars b:nth-child(3) {
+  height: 18px;
+  --bar-delay: -0.86s;
+}
+.bars b:nth-child(4) {
+  height: 11px;
+  --bar-delay: -0.62s;
+}
+.bars b:nth-child(5) {
+  height: 7px;
+  --bar-delay: -1.12s;
+}
+#sound:not([aria-pressed="true"]) .bars::after {
+  position: absolute;
+  content: "";
+  width: 25px;
+  height: 1.5px;
+  background: #eef6ff;
+  box-shadow: 0 -1.6px #061128;
+  left: -3.5px;
+  top: 10px;
+  transform: rotate(45deg);
+}
+#sound[aria-pressed="true"] .bars {
+  color: #87c3ff;
+}
+#sound[aria-pressed="true"] b,
+#hearIntro[aria-pressed="true"] b {
+  animation: bars 1.08s ease-in-out var(--bar-delay, 0s) infinite alternate;
+}
+
+@keyframes bars {
+  0%,
+  to {
+    transform: scaleY(0.44);
+  }
+  30% {
+    transform: scaleY(1.18);
+  }
+  62% {
+    transform: scaleY(0.6);
+  }
+  80% {
+    transform: scaleY(0.9);
+  }
+}
+#sound span,
+#spin span {
+  font-size: 0.8rem;
+  display: block;
+  position: absolute;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  left: 50%;
+  top: calc(100% + 4px);
+  transform: translate(-50%, 4px);
+  color: #fff;
+  pointer-events: none;
+  background: #071027f0;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    transform 0.3s;
+}
+#spin span {
+  top: 68%;
+}
+#sound:focus-visible span,
+#spin:focus-visible span {
+  opacity: 1;
+}
+nav .navContact,
+.burger {
+  display: none;
+}
+#spin:hover:active span {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  #sound:hover span,
+  #spin:hover span {
+    transition-delay: 0.55s;
+    opacity: 1;
+    transform: translate(-50%);
+  }
+}
+
+@media (max-width: 1080px) {
+  .rail {
+    gap: 18px;
+  }
+  nav {
+    padding-left: 0;
+    gap: 23px;
+  }
+  .headCTA {
+    padding-inline: 17px;
+    margin-left: 7px;
+  }
+}
+
+@media (max-width: 940px) {
+  .burger {
+    display: flex;
+    margin-right: -8px;
+  }
+  .burger svg {
+    width: 23px;
+    height: 23px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .headCTA {
+    margin: 0 9px;
+    min-height: 43px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 10px var(--gutter) 25px;
+    background: #050c1bf9;
+    border-bottom: 1px solid var(--line);
+    max-height: calc(100dvh - var(--bar));
+    overflow: auto;
+  }
+
+  /* Por debajo del punto de corte, abrir el menú vuelve a mostrar la misma navegación. */
+  #head.open nav {
+    display: block;
+  }
+  nav a,
+  nav .navContact {
+    display: flex;
+    width: 100%;
+    font-size: 1.09rem;
+    padding: 13px 0;
+    border-top: 1px solid var(--line);
+    gap: 10px;
+  }
+  nav a::after {
+    left: auto;
+    right: 6px;
+    top: 48%;
+  }
+}
+
+@media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  .rail {
+    gap: 0;
+  }
+  .brand {
+    font-size: clamp(1.02rem, 4.28vw, 1.4rem);
+    letter-spacing: 0.102em;
+  }
+  .tools {
+    gap: 2px;
+  }
+  .headCTA {
+    font-size: 0.826rem;
+    gap: 7px;
+    padding: 0 15px;
+    min-height: 40px;
+    margin: 0 5px;
+  }
+  .tools .ico {
+    height: 44px;
+  }
+}
+
+@media (max-width: 570px) {
+  .tools {
+    gap: 0;
+  }
+  .ico {
+    width: 38px;
+    height: 42px;
+  }
+  .burger {
+    margin-right: -7px;
+    width: 38px;
+  }
+  .bars {
+    transform: scale(0.89);
+  }
+  .headCTA {
+    padding: 0 13px;
+    min-height: 38px;
+    margin: 0 4px;
+  }
+  .headCTA svg {
+    width: 12px;
+  }
+  #pause {
+    width: 34px;
+  }
+}
+
+@media (max-width: 390px) {
+  .headCTA {
+    padding: 0 12px;
+    gap: 5px;
+  }
+  .tools {
+    gap: 1px;
+  }
+  .headCTA svg {
+    display: none;
+  }
+  .brand {
+    font-size: 4.27vw;
+  }
+  #pause {
+    width: 32px;
+  }
+  .ico {
+    width: 36px;
+  }
+}
+
+@media (max-width: 350px) {
+  .headCTA {
+    padding: 0 10px;
+    min-height: 36px;
+    font-size: 0.785rem;
+  }
+  #sound {
+    width: 33px;
+  }
+  .brand {
+    letter-spacing: 0.09em;
+  }
+}

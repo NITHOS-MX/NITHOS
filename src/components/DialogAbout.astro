@@ -1,0 +1,16 @@
+---
+import DialogHeader from './DialogHeader.astro';
+---
+<dialog id="about" aria-labelledby="projectTitle">
+  <DialogHeader closeLabel="Cerrar información">
+    <h2 id="projectTitle">Acerca del sitio</h2>
+  </DialogHeader>
+  <div class="modalBody prose">
+    <p>En NITHOS desarrollamos sitios web y software para empresas. Diseñamos este recorrido para que puedas probar desde una agenda de citas hasta un sistema de alertas de entrega.</p>
+    <p>Puedes girar el planeta con el dedo, el mouse o las flechas del teclado. Los controles de la cabecera te permiten pausar las animaciones y escuchar <i>Órbita</i> al piano.</p>
+    <p>Las simulaciones usan datos ficticios. Puedes revisar y copiar tu mensaje en el navegador. Al pulsar «Solicitar consulta», tus datos se envían a NITHOS a través de Netlify Forms.</p>
+    <h3>Tu recorrido en esta pestaña</h3>
+    <p>Estos contadores se reinician al recargar. No incluyen lo que escribes.</p>
+    <dl id="stats"></dl>
+  </div>
+</dialog>

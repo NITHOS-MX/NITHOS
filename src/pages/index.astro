@@ -1,0 +1,73 @@
+---
+// Esta importación pasa por Vite. Los dos archivos ?raw se insertan en el HTML
+// para definir el primer fotograma antes de que esté disponible el módulo principal.
+import '../styles/nithos.css';
+import noscriptCss from '../styles/noscript.css?raw';
+import headScript from '../scripts/head.js?raw';
+
+import Symbols from '../components/Symbols.astro';
+import Opening from '../components/Opening.astro';
+import Header from '../components/Header.astro';
+import Inicio from '../components/Inicio.astro';
+import Servicios from '../components/Servicios.astro';
+import Proyectos from '../components/Proyectos.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Blog from '../components/Blog.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
+
+import DialogWebsite from '../components/DialogWebsite.astro';
+import DialogDemo from '../components/DialogDemo.astro';
+import DialogArticle from '../components/DialogArticle.astro';
+import DialogPreview from '../components/DialogPreview.astro';
+import DialogConfirm from '../components/DialogConfirm.astro';
+import DialogAbout from '../components/DialogAbout.astro';
+
+// Estas rutas deben coincidir exactamente con @font-face en base/theme.css.
+const fonts = ['michroma.ttf', 'exo.ttf', 'exo-700.ttf', 'manrope.woff', 'manrope-700.woff'];
+---
+<!DOCTYPE html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#030711" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description"
+      content="NITHOS es una empresa de desarrollo web y software en Monterrey, Nuevo León. Creamos sitios web, automatizamos procesos y conectamos sistemas." />
+    <title>NITHOS | Desarrollo web y software a medida en Monterrey</title>
+    <link rel="preload" as="fetch" crossorigin href="/images/planet-texture.webp" />
+    {fonts.map(file => (
+      <link rel="preload" as="font" type={'font/' + file.split('.').at(-1)} href={'/fonts/' + file} crossorigin />
+    ))}
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23081638'/%3E%3Cpath d='M10 36V12h2l24 24h2V12' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+    <script is:inline set:html={headScript}></script>
+    <noscript><style is:inline set:html={noscriptCss}></style></noscript>
+  </head>
+  <body>
+    <Symbols />
+    <Opening />
+    <Header />
+    <main>
+      <canvas id="bridge" aria-hidden="true"></canvas>
+      <Inicio />
+      <Servicios />
+      <Proyectos />
+      <Nosotros />
+      <Blog />
+      <Contacto />
+    </main>
+    <Footer />
+    <DialogWebsite />
+    <DialogDemo />
+    <DialogArticle />
+    <DialogPreview />
+    <DialogConfirm />
+    <DialogAbout />
+    <audio id="orbita" preload="none" data-src="/audio/orbita.mp3" loop></audio>
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,181 @@
+/* Diálogos nativos. La cabecera permanece visible y solo .modalBody desplaza su contenido. */
+#copyStatus {
+  color: var(--sky);
+  font-size: 0.889rem;
+}
+#copyStatus:not(:empty) {
+  margin-top: 12px;
+}
+.modalBody .actions {
+  margin-top: 22px;
+}
+
+/* Evita que el desplazamiento del diálogo continúe en la página al llegar al límite. */
+html.locked,
+html.locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+dialog {
+  position: fixed;
+  padding: 0;
+  border: 1px solid #789dd463;
+  background: #070f21;
+  color: var(--white);
+  border-radius: 23px;
+  width: min(92vw, 550px);
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  box-shadow: 0 25px 150px #000b;
+}
+dialog::backdrop {
+  background: #01040cce;
+  backdrop-filter: blur(10px);
+}
+
+/* Se conserva vh como respaldo de dvh. Este último se ajusta cuando aparece o se oculta la barra del navegador. */
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  max-height: 92dvh;
+  animation: open 0.36s var(--ease);
+}
+
+@keyframes open {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(0.986);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+dialog.wide {
+  width: min(92vw, 1040px);
+}
+dialog.reading {
+  width: min(92vw, 670px);
+}
+.modalHead {
+  padding: 12px 18px 12px 26px;
+  min-height: 65px;
+  justify-content: space-between;
+  gap: 15px;
+  flex: none;
+  background: #0b172e;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 1;
+}
+.modalHead .ico {
+  border: 1px solid var(--line2);
+}
+.modalHead h2,
+.modalHead > span {
+  font-size: 1.1rem;
+  gap: 11px;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+.modalHead h2 svg {
+  color: var(--sky);
+  width: 23px;
+  height: 23px;
+}
+.modalHead small {
+  font-size: 0.8rem;
+  color: var(--sky);
+  border-left: 1px solid var(--line2);
+  padding-left: 13px;
+  font-weight: 400;
+}
+.modalBody {
+  padding: 26px 28px 30px;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #3c6197 #061023;
+}
+.modalBody p {
+  color: #c3cfe6;
+  line-height: 1.6;
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+.prose p,
+#article p {
+  margin-bottom: 1.1em;
+}
+#article h2 {
+  font-size: clamp(1.8rem, 2.8vw, 2.36rem);
+  line-height: 1.19;
+  text-wrap: balance;
+  margin-bottom: 0.63em;
+}
+.prose h3,
+#article h3 {
+  margin: 22px 0 7px;
+  letter-spacing: -0.02em;
+  font-size: 1.2rem;
+}
+#stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  font-size: 0.93rem;
+}
+#stats dd {
+  color: var(--sky);
+}
+#draft {
+  line-height: 1.55;
+  min-height: 140px;
+  margin-top: 17px;
+}
+.wide .modalBody {
+  padding: 0;
+}
+
+@media (max-width: 570px) {
+  dialog,
+  dialog.wide,
+  dialog.reading {
+    width: 96vw;
+    border-radius: 18px;
+  }
+  dialog[open] {
+    max-height: 96dvh;
+  }
+  .modalHead {
+    padding: 8px 10px 8px 17px;
+    min-height: 60px;
+    gap: 7px;
+  }
+  .modalHead .ico {
+    width: 40px;
+    height: 40px;
+  }
+  .modalHead h2 {
+    font-size: 1rem;
+    gap: 9px;
+  }
+  .modalHead h2 svg {
+    width: 18px;
+  }
+  .modalHead small {
+    font-size: 0.68rem;
+    padding-left: 8px;
+  }
+  .modalBody {
+    padding: 21px 18px 27px;
+  }
+}
+
+@media (max-width: 390px) {
+  .modalHead h2 svg {
+    display: none;
+  }
+}

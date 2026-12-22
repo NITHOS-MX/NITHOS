@@ -1,0 +1,482 @@
+/* Portada. El orden de los lienzos de Inicio.astro coloca el planeta entre la parte trasera y la delantera de los anillos. */
+/* El primer alto funciona como respaldo. svh toma la ventana pequeña para evitar saltos al ocultarse las barras del navegador. */
+#inicio {
+  position: relative;
+  isolation: isolate;
+  min-height: max(685px, 100vh);
+  min-height: max(685px, 100svh);
+  background: #030712;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+
+/* isolation en #inicio impide que este fondo con z-index negativo se oculte detrás del documento. */
+#space {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 58% 71% at 76% 47%, #142e70 0%, #081843 47%, transparent 94%),
+    linear-gradient(115deg, #030712 14%, #060f29 79%, #030711);
+}
+#space > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#space #mist {
+  inset: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  background: url(/images/scene-1.webp) right 43% / cover no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  mask-image: linear-gradient(112deg, transparent 11%, #0007 40%, black 76%);
+  will-change: transform;
+}
+#space #sphere,
+#space #surface {
+  inset: 0 auto auto 0;
+  width: auto;
+  height: auto;
+  border-radius: 50%;
+  will-change: transform;
+}
+#space #valley {
+  inset: auto auto -1px 0;
+  height: 31%;
+  width: 109%;
+  left: -3%;
+  background: url(/images/monterrey-noche.webp) center center/100% 100% no-repeat;
+}
+#space .ground {
+  background:
+    linear-gradient(to bottom, transparent 88%, #03071118 94%, var(--ink) 100%),
+    linear-gradient(95deg, #03071154, transparent 56%);
+}
+
+/* El arrastre horizontal gira el planeta y el navegador conserva el desplazamiento vertical y el zoom. */
+#spin {
+  position: absolute;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  border-radius: 50%;
+  user-select: none;
+  z-index: 2;
+}
+#spin:active {
+  cursor: grabbing;
+}
+#spin:focus-visible {
+  outline-offset: -4px;
+  outline: 1px dashed #deeaff;
+}
+
+/* La capa de texto deja pasar el puntero. .pitch recupera los clics en el área de los enlaces. */
+.foreground {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--bar) + 41px) 0 max(184px, 22svh);
+  pointer-events: none;
+  z-index: 3;
+}
+.pitch {
+  max-width: min(48.4%, 810px);
+  pointer-events: auto;
+  position: relative;
+}
+h1 {
+  font-size: clamp(4.25rem, min(6.58vw, 10.25svh), 8rem);
+  letter-spacing: -0.053em;
+  line-height: 1.015;
+  margin: clamp(17px, 2.55svh, 37px) 0 clamp(20px, 2.8svh, 35px);
+  font-weight: 700;
+  word-spacing: 0.006em;
+}
+.pitch .lead {
+  max-width: min(34vw, 30rem);
+}
+.pitch .blue:hover svg {
+  transform: translateY(3px);
+}
+.heroBase {
+  position: absolute;
+  bottom: clamp(20px, 3.15svh, 40px);
+  left: 0;
+  right: 0;
+  justify-content: space-between;
+  pointer-events: none;
+  color: #d2def2;
+  font:
+    400 clamp(0.74rem, 0.92vw, 0.97rem)/1.5 var(--font-label),
+    Arial,
+    sans-serif;
+  letter-spacing: 0.055em;
+  z-index: 4;
+}
+.descend,
+.place {
+  gap: 10px;
+  min-height: 44px;
+  text-shadow:
+    0 1px 6px #020916,
+    0 0 9px #020916;
+}
+.descend {
+  pointer-events: auto;
+  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+.descend i {
+  width: 17px;
+  height: 26px;
+  border-radius: 99px;
+  position: relative;
+  border: 1px solid #bad6ffa3;
+}
+.descend i::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 6px;
+  background: #e1f6ff;
+  top: 5px;
+  border-radius: 3px;
+  box-shadow: 0 0 6px #407bfd;
+  animation: glide 2.5s ease-in-out infinite;
+}
+
+@keyframes glide {
+  0%,
+  30%,
+  to {
+    transform: translateY(0);
+    opacity: 0.86;
+  }
+  67% {
+    transform: translateY(6px);
+    opacity: 0.58;
+  }
+}
+.place svg {
+  width: 16px;
+  height: 16px;
+  color: #90caff;
+}
+
+@media (max-width: 1080px) {
+  .pitch {
+    max-width: 52%;
+  }
+  .pitch .lead {
+    max-width: 396px;
+  }
+  .pitch .blue {
+    padding-inline: 22px;
+  }
+  .pitch .actions {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 940px) {
+  h1 {
+    font-size: clamp(3.25rem, 7.05vw, 4.05rem);
+  }
+  .pitch .lead {
+    max-width: 95%;
+    font-size: 1.02rem;
+  }
+  .pitch .btn {
+    gap: 8px;
+    font-size: 0.895rem;
+  }
+  .pitch .actions {
+    gap: 17px;
+  }
+}
+
+@media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  #inicio {
+    min-height: max(100svh, 790px);
+  }
+  .foreground {
+    display: block;
+    text-align: center;
+    padding-top: calc(var(--bar) + clamp(24px, 3.5svh, 65px));
+    padding-bottom: clamp(378px, 81vw, 550px);
+  }
+  .pitch {
+    max-width: 100%;
+    width: 100%;
+    margin: auto;
+  }
+  .pitch .kicker {
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.695rem;
+    letter-spacing: 0.162em;
+  }
+  .pitch .kicker i {
+    width: 16px;
+  }
+  .pitch .kicker i::after {
+    display: none;
+  }
+
+  /* En la portada apilada se limita el tamaño por ancho y alto para dejar sitio al planeta. */
+  .pitch h1 {
+    font-size: clamp(2.87rem, min(11.9vw, 6.34svh), 4.8rem);
+    line-height: 1.025;
+    margin: 16px auto 17px;
+    letter-spacing: -0.047em;
+    word-spacing: 0.01em;
+  }
+  .pitch .lead {
+    font-size: clamp(0.988rem, 3.67vw, 1.16rem);
+    width: min(100%, 425px);
+    line-height: 1.48;
+    margin-inline: auto;
+    text-wrap: balance;
+    max-width: none;
+  }
+  .pitch .actions {
+    gap: clamp(11px, 4.25vw, 26px);
+    justify-content: center;
+    margin-top: 22px;
+    flex-wrap: nowrap;
+  }
+  .pitch .btn {
+    font-size: clamp(0.858rem, 3.57vw, 1rem);
+    min-height: 50px;
+    gap: 8px;
+  }
+  .pitch .blue {
+    padding-inline: 20px;
+  }
+  .pitch .bare {
+    padding-inline: 1px;
+  }
+  #space {
+    background:
+      radial-gradient(ellipse 82% 42% at 50% 73%, #102c6b 0%, #081941 53%, transparent 99%),
+      linear-gradient(180deg, #030713, #06112c);
+  }
+  #space #mist {
+    background-position: 70% 50%;
+    mask-image: linear-gradient(0deg, #000 22%, #0005 55%, transparent 100%);
+  }
+  #space .ground {
+    background: linear-gradient(180deg, transparent 0%, transparent 92%, var(--ink));
+  }
+  .heroBase {
+    bottom: max(9px, env(safe-area-inset-bottom));
+    font-size: 0.72rem;
+  }
+  .descend {
+    font-size: 0.64rem;
+    gap: 8px;
+  }
+  .descend i {
+    width: 13px;
+    height: 21px;
+  }
+  .descend i::before {
+    height: 4px;
+  }
+  .place {
+    gap: 6px;
+  }
+  .place svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 390px) {
+  #inicio {
+    min-height: max(100svh, 726px);
+  }
+  .foreground {
+    padding-top: calc(var(--bar) + 22px);
+    padding-bottom: 337px;
+  }
+  .pitch h1 {
+    font-size: 11.65vw;
+  }
+  .pitch .lead {
+    font-size: 0.96rem;
+  }
+  .pitch .actions {
+    gap: 14px;
+  }
+  .pitch .btn {
+    font-size: 0.844rem;
+  }
+  .pitch .blue {
+    padding-inline: 17px;
+  }
+  .place {
+    font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .pitch .btn {
+    font-size: 0.79rem;
+    gap: 5px;
+  }
+  .pitch .blue {
+    padding-inline: 14px;
+  }
+  .pitch .actions {
+    gap: 10px;
+  }
+}
+
+@media (min-width: 941px) and (max-height: 750px) {
+  #inicio {
+    min-height: max(650px, 100svh);
+  }
+  .foreground {
+    padding: calc(var(--bar) + 38px) 0 max(148px, 22svh);
+  }
+  h1 {
+    font-size: clamp(3.7rem, min(6.45vw, 9.96svh), 5.1rem);
+  }
+  .pitch .lead {
+    font-size: 1.05rem;
+    max-width: 410px;
+  }
+  .pitch .actions {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 780px) and (max-height: 630px) and (orientation: landscape) {
+  .foreground {
+    padding-top: 89px;
+    padding-bottom: 155px;
+  }
+  #inicio {
+    min-height: 590px;
+  }
+  .pitch h1 {
+    font-size: 2.7rem;
+  }
+  .pitch .lead {
+    font-size: 0.95rem;
+    max-width: 375px;
+  }
+  .pitch .kicker {
+    display: none;
+  }
+}
+
+@media (min-width: 781px) and (max-width: 1120px) and (orientation: landscape),
+  (min-width: 941px) and (max-width: 1120px) {
+  .pitch .lead {
+    max-width: 36vw;
+  }
+  .pitch {
+    max-width: 50.9%;
+  }
+  .foreground {
+    padding: calc(var(--bar) + 37px) 0 max(164px, 21svh);
+  }
+  .pitch h1 {
+    font-size: 6.66vw;
+    line-height: 1.04;
+  }
+}
+
+@media (max-width: 360px) and (max-height: 740px) {
+  .pitch h1 {
+    font-size: 11.5vw;
+    margin: 14px auto;
+  }
+  .pitch .lead {
+    font-size: 0.92rem;
+  }
+  .pitch .actions {
+    margin-top: 17px;
+  }
+  .pitch .btn {
+    min-height: 46px;
+  }
+  .pitch .kicker {
+    font-size: 0.638rem;
+  }
+  .foreground {
+    padding-top: calc(var(--bar) + 17px);
+    padding-bottom: clamp(299px, 46svh, 334px);
+  }
+  #inicio {
+    min-height: max(672px, 100svh);
+  }
+}
+
+@media (min-width: 781px) and (max-width: 975px) and (orientation: landscape) {
+  .pitch .btn {
+    padding-inline: 1px;
+    font-size: 0.86rem;
+  }
+  .pitch .blue {
+    padding-inline: 18px;
+  }
+  .pitch .actions {
+    gap: 14px;
+  }
+}
+
+@media (min-width: 781px) and (max-height: 570px) and (orientation: landscape) {
+  .pitch h1 {
+    font-size: clamp(41px, 8.7svh, 56px);
+    margin: 11px 0;
+  }
+  .pitch .lead {
+    font-size: 0.93rem;
+    max-width: 37vw;
+  }
+  .pitch .actions {
+    margin-top: 15px;
+  }
+  .pitch .btn {
+    min-height: 42px;
+    padding-inline: 14px;
+  }
+  .pitch .kicker {
+    font-size: 0.61rem;
+  }
+  .heroBase {
+    bottom: 5px;
+  }
+  .foreground {
+    padding: 74px 0 94px;
+  }
+  #inicio {
+    min-height: max(467px, 100svh);
+  }
+  .pitch .bare {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 780px) and (orientation: landscape) and (max-height: 600px) {
+  #inicio {
+    min-height: 675px;
+  }
+  .pitch .kicker {
+    display: none;
+  }
+  .foreground {
+    padding: 82px 0 325px;
+  }
+}

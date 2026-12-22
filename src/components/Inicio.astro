@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+---
+<section id="inicio" aria-labelledby="headline">
+  {/* La esfera tapa el arco posterior. El delantero debe pintarse encima.
+      #planetPoster cubre el intervalo hasta el primer dibujo de la escena. */}
+  <div id="space" aria-hidden="true">
+    <div id="mist"></div>
+    <div id="nightfall"></div>
+    <canvas id="sky"></canvas>
+    <canvas id="rear"></canvas>
+    <canvas id="sphere"></canvas>
+    <canvas id="surface" hidden></canvas>
+    <canvas id="front"></canvas>
+    <div id="planetPoster"><div class="stillPlanet"></div></div>
+    <div id="valley"></div>
+    <div class="ground"></div>
+    <div id="horizonShade"></div>
+  </div>
+  <div class="wrap foreground">
+    <div class="pitch">
+      <p class="kicker"><i><Icon name="star" /></i>Tecnología para empresas</p>
+      <h1 id="headline">Páginas web<br />y software<br /><em>a tu medida.</em></h1>
+      <p class="lead">Diseñamos sitios para captar clientes y sistemas para gestionar ventas, citas y pedidos.</p>
+      <div class="actions">
+        <a class="btn blue" href="#servicios">Ver servicios <Icon name="down" /></a>
+        <a class="btn bare" href="#contacto">Cuéntanos tu idea <Icon name="go" /></a>
+      </div>
+    </div>
+  </div>
+  <div
+    id="spin" tabindex="0" role="slider" aria-label="Girar el planeta"
+    aria-description="Arrastra de lado a lado o usa las flechas."
+    aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"
+  >
+    <span aria-hidden="true">↔ &nbsp; Arrastra para girar</span>
+  </div>
+  <div class="wrap heroBase">
+    <a href="#servicios" class="descend"><i></i><span>Explorar</span></a>
+    <span class="place"><Icon name="pin" /> Monterrey, Nuevo León</span>
+  </div>
+</section>

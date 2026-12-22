@@ -1,0 +1,83 @@
+---
+import SoundButton from './SoundButton.astro';
+import Icon from './Icon.astro';
+---
+{/* El trazado contiene N, I, T, H y S. La caja de la O se mide en intro.js
+    para que la esfera animada arranque en el espacio reservado por el logotipo. */}
+<div id="initials" aria-hidden="true" style="aspect-ratio:776.9375/160">
+  <svg viewBox="0 0 776.9375 160" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <linearGradient id="polarInk" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="#ffffff" />
+        <stop offset=".49" stop-color="#e2f3ff" />
+        <stop offset=".80" stop-color="#b9d6ff" />
+        <stop offset="1" stop-color="#8eb6ff" />
+      </linearGradient>
+    </defs>
+    <path id="glyphs" fill="url(#polarInk)" stroke="none"
+      d="M0 128V32H12.5L108.94 113.19H109.06V32H121.06V128H108.56L12.12 46.12H12V128
+        Z
+        M143.06 128V32H155.06V128
+        Z
+        M225.06 128V42H177.06V32H285.06V42H237.06V128
+        Z
+        M307.06 128V32H319.06V74H407.06V32H419.06V128H407.06V84H319.06V128
+        Z
+        M764.94 100.25
+        Q764.94 94.69 764.06 91.5
+        Q763.19 88.31 760.12 86.78
+        Q757.06 85.25 750.62 84.78
+        Q744.19 84.31 733 84.12L698.25 83.62
+        Q685.38 83.44 677.56 82.06
+        Q669.75 80.69 665.75 77.72
+        Q661.75 74.75 660.41 69.75
+        Q659.06 64.75 659.06 57.25
+        Q659.06 49.06 660.91 43.75
+        Q662.75 38.44 667.59 35.44
+        Q672.44 32.44 681.31 31.22
+        Q690.19 30 704.25 30H731
+        Q743.75 30 752.25 30.81
+        Q760.75 31.62 765.75 34.56
+        Q770.75 37.5 772.91 43.69
+        Q775.06 49.88 775.06 60.69H763.06
+        Q763.06 52.31 761.47 48.03
+        Q759.88 43.75 756.22 42.19
+        Q752.56 40.62 746.38 40.5
+        Q740.19 40.38 731 40.38H704.88
+        Q693.69 40.38 686.97 40.81
+        Q680.25 41.25 676.81 42.81
+        Q673.38 44.38 672.22 47.81
+        Q671.06 51.25 671.06 57.25
+        Q671.06 62.31 671.88 65.38
+        Q672.69 68.44 675.53 70.03
+        Q678.38 71.62 684.31 72.22
+        Q690.25 72.81 700.5 72.94L737.75 73.44
+        Q750.88 73.62 758.72 74.97
+        Q766.56 76.31 770.47 79.31
+        Q774.38 82.31 775.66 87.41
+        Q776.94 92.5 776.94 100.25
+        Q776.94 108.69 775.34 114.41
+        Q773.75 120.12 769.19 123.56
+        Q764.62 127 756 128.5
+        Q747.38 130 733.31 130H704.06
+        Q691.25 130 682.56 128.88
+        Q673.88 127.75 668.72 124.34
+        Q663.56 120.94 661.31 114.19
+        Q659.06 107.44 659.06 96.19H671.06
+        Q671.06 105 672.5 109.81
+        Q673.94 114.62 677.53 116.72
+        Q681.12 118.81 687.59 119.22
+        Q694.06 119.62 704.06 119.62H732.69
+        Q743.88 119.62 750.38 118.91
+        Q756.88 118.19 760 116.16Q763.12 114.12 764.03 110.31Q764.94 106.5 764.94 100.25Z"
+    />
+  </svg>
+  <div id="letterO" style="left:69.3829941%;width:15.4452578%"><div class="stillPlanet"></div></div>
+</div>
+<canvas id="letterDust" aria-hidden="true"></canvas>
+<div id="entryControls" role="group" aria-label="Introducción de NITHOS">
+  <SoundButton id="hearIntro" />
+  <button id="passIntro" type="button">Saltar intro <Icon name="arr" /></button>
+</div>
+<a href="#servicios" class="skip">Ir a los servicios</a>
+<canvas id="stardust" aria-hidden="true"></canvas>

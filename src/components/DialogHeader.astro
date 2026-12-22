@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+
+// El título puede ser dinámico o contener un icono. El cierre y el foco
+// siguen el mismo contrato [data-close] en todos los diálogos estándar.
+interface Props {
+  closeLabel: string;
+}
+const { closeLabel } = Astro.props;
+---
+<div class="modalHead">
+  <slot />
+  <button type="button" class="ico" data-close aria-label={closeLabel}>
+    <Icon name="close" />
+  </button>
+</div>

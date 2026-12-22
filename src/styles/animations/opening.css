@@ -1,0 +1,215 @@
+/* La portada debe poder pintarse antes de que JavaScript termine de preparar los lienzos. Conserva las rutas ?inline. */
+.stillPlanet {
+  position: absolute;
+  top: 43%;
+  left: 74%;
+  width: min(62vw, 96svh);
+  aspect-ratio: 820/502;
+  transform: translate(-50%, -50%);
+  background: url(/images/scene-6.webp) center/100% auto no-repeat;
+}
+
+/* La misma imagen sirve de respaldo a la letra y a la portada hasta recibir el primer dibujo. */
+#letterO .stillPlanet,
+html:not(.planetPainted) #planetPoster .stillPlanet {
+  background-image: url("../planet-first-frame.webp?inline");
+}
+.arriving #planetPoster,
+.planetPainted #planetPoster {
+  display: none;
+}
+html:not(.planetPainted) #space :is(#rear, #sphere, #front, #surface) {
+  visibility: hidden;
+}
+
+/* Se evita un salto al ancla mientras el script de cabecera decide dónde reanudar la lectura. */
+html.restorePending body {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+}
+#initials,
+#letterDust,
+#entryControls,
+#nightfall,
+#horizonShade {
+  display: none;
+}
+.arriving #head,
+.arriving .foreground,
+.arriving .heroBase,
+.arriving #spin {
+  visibility: hidden;
+  opacity: 0;
+}
+.arriving.readyToUse #head,
+.arriving.readyToUse .foreground,
+.arriving.readyToUse .heroBase {
+  visibility: visible;
+}
+.arriving #nightfall,
+.arriving #horizonShade,
+.arriving #letterDust,
+.arriving #initials {
+  display: block;
+  pointer-events: none;
+}
+.arriving #nightfall {
+  background:
+    radial-gradient(ellipse 48% 38% at 63% 49%, #0e2d6f87, transparent 80%),
+    radial-gradient(ellipse 70% 55% at 42% 61%, #091432f7, #020511eb 86%);
+}
+.arriving #horizonShade {
+  background: linear-gradient(0deg, #01040ee0, #02071378 21%, transparent 36%);
+}
+#initials {
+  position: fixed;
+  z-index: 22;
+  width: min(68%, 141svh, 1550px);
+  left: 50%;
+  top: 44.5%;
+  transform: translate(-50%, -50%);
+}
+#initials svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 14px #4978fe52);
+}
+#letterO {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  top: 50%;
+}
+#letterO .stillPlanet {
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  width: 179%;
+  transform: translate(-50%, -50%);
+}
+.arriving.hasOrbit #letterO {
+  visibility: hidden;
+}
+#letterDust {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 23;
+}
+.arriving #entryControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.2vw, 22px);
+  z-index: 30;
+  position: fixed;
+  left: 50%;
+  transform: translate(-50%);
+  bottom: max(5svh, env(safe-area-inset-bottom), 14px);
+  color: #dbe7ff;
+  font-size: clamp(0.813rem, 1.02vw, 1rem);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.arriving #entryControls[aria-hidden="true"] {
+  visibility: hidden;
+}
+#entryControls button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0 14px;
+  height: 46px;
+  border-radius: 40px;
+  text-shadow: 0 2px 6px #010310;
+}
+#entryControls button:hover,
+#entryControls button:focus-visible {
+  color: #fff;
+  background: #233f7480;
+}
+#entryControls button + button::before {
+  content: "";
+  height: 17px;
+  width: 1px;
+  background: #bcd8ff5c;
+  position: absolute;
+  transform: translate(calc(-14px - clamp(3px, 0.6vw, 11px)));
+}
+#entryControls svg,
+#entryControls .bars {
+  color: #a9cfff;
+}
+#passIntro:hover svg {
+  transform: translate(3px);
+}
+#hearIntro[aria-pressed="false"] .bars::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  width: 24px;
+  height: 1.5px;
+  transform: rotate(45deg);
+  box-shadow: 0 -2px #081128;
+  background: currentColor;
+}
+.arriving:not(.hasOrbit) #space :is(#rear, #sphere, #front, #surface) {
+  visibility: hidden;
+}
+
+/* La textura inicial cubre solo la esfera. Los anillos mantienen su propia inclinación y profundidad. */
+#space #sphere {
+  background:
+    url("../planet-surface.webp?inline") center/cover no-repeat,
+    radial-gradient(
+      ellipse 85% 95% at 19% 19%,
+      #b6e5ff,
+      #346ff7 18%,
+      #092158 54%,
+      #020916 83%
+    );
+}
+
+@media (max-width: 1024px) {
+  #initials {
+    width: min(78%, 136svh);
+  }
+}
+
+@media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  .stillPlanet {
+    width: min(97vw, 49svh);
+    top: auto;
+    left: 50%;
+    bottom: 15.2%;
+    transform: translate(-50%);
+  }
+  #initials {
+    width: min(88%, 139svh);
+    top: 43.5%;
+  }
+  .arriving #nightfall {
+    background:
+      radial-gradient(ellipse 70% 45% at 64% 43%, #0c2865b8, transparent 87%),
+      linear-gradient(#010410, #040b20ef 55%, #0616347f 89%);
+  }
+  #entryControls button {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 370px) {
+  #entryControls button {
+    padding: 0 10px;
+    gap: 7px;
+    font-size: 12px;
+  }
+  #entryControls button + button::before {
+    transform: translate(-13px);
+  }
+}

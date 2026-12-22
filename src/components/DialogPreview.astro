@@ -1,0 +1,18 @@
+---
+import DialogHeader from './DialogHeader.astro';
+import Icon from './Icon.astro';
+---
+<dialog id="preview" aria-labelledby="reviewHead">
+  <DialogHeader closeLabel="Cerrar vista previa">
+    <h2 id="reviewHead">Tu mensaje</h2>
+  </DialogHeader>
+  <div class="modalBody">
+    <p>Puedes copiar el texto o volver al formulario para editarlo y solicitar la consulta.</p>
+    <textarea readonly id="draft" aria-label="Mensaje preparado" rows="8"></textarea>
+    <div class="actions">
+      <button class="btn blue" id="copy">Copiar texto <Icon name="copy" /></button>
+      <button class="link" data-close>Volver al formulario</button>
+    </div>
+    <p role="status" id="copyStatus"></p>
+  </div>
+</dialog>

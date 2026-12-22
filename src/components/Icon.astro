@@ -1,0 +1,9 @@
+---
+// Los símbolos se insertan una sola vez en index.astro. La etiqueta del
+// botón o enlace que envuelve al icono aporta el nombre accesible.
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+<svg aria-hidden="true"><use href={`#i-${name}`}></use></svg>

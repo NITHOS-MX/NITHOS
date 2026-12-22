@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import SectionLinks from './SectionLinks.astro';
+import SoundButton from './SoundButton.astro';
+---
+<header id="head">
+  <div class="rail wrap">
+    <a class="brand" href="#inicio" aria-label="NITHOS, inicio">NITHOS</a>
+    <nav id="nav" aria-label="Secciones">
+      <SectionLinks placement="header" />
+    </nav>
+    <div class="tools">
+      <SoundButton id="sound" />
+      <button id="pause" class="ico" aria-label="Pausar animaciones"
+        aria-pressed="false" title="Pausar animaciones">
+        <Icon name="pause" />
+      </button>
+      <a class="headCTA" href="#contacto">Contacto <Icon name="go" /></a>
+      <button class="ico burger" id="toggle" aria-controls="nav"
+        aria-label="Abrir menú" aria-expanded="false">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+  <div id="reading" aria-hidden="true"></div>
+</header>
+<div class="sr" id="audioMsg" role="status"></div>

@@ -1,0 +1,32 @@
+/* Punto de entrada global de index.astro. El orden de importación forma parte de la cascada. */
+
+/* Fundamentos */
+@import './base/theme.css';
+@import './base/defaults.css';
+
+/* Estructura y controles reutilizables */
+@import './layout/page.css';
+@import './components/buttons.css';
+@import './layout/header.css';
+@import './components/forms.css';
+
+/* Secciones de la página */
+@import './sections/home.css';
+@import './sections/services.css';
+@import './components/service-examples.css';
+@import './sections/projects.css';
+@import './sections/about.css';
+@import './sections/blog.css';
+@import './sections/contact.css';
+
+/* Diálogos y demostraciones */
+@import './components/dialogs.css';
+@import './demos/alerts.css';
+
+/* Pie, introducción y tema propio de Bruma */
+@import './layout/footer.css';
+@import './animations/opening.css';
+@import './demos/bruma.css';
+
+/* Las preferencias de accesibilidad prevalecen sobre los efectos */
+@import './base/accessibility.css';

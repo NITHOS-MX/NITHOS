@@ -1,0 +1,19 @@
+---
+interface Props {
+  id: 'sound' | 'hearIntro';
+}
+const { id } = Astro.props;
+const inHeader = id === 'sound';
+---
+{/* Ambos botones controlan el mismo reproductor #orbita. El estado real
+    vive en audio.js y se refleja en los dos atributos aria-pressed. */}
+<button
+  {id}
+  type="button"
+  class={inHeader ? 'ico' : undefined}
+  aria-label={inHeader ? 'Activar piano y notas' : undefined}
+  aria-pressed="false"
+>
+  <i class="bars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>
+  <span>Activar sonido</span>
+</button>

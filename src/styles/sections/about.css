@@ -1,0 +1,126 @@
+/* Proceso de trabajo. El desplazamiento actualiza las variables en .steps y sus elementos, sin cambiar el flujo del texto. */
+.who {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7.5%;
+}
+#nosotros {
+  background: radial-gradient(ellipse 40% 67% at 62% 52%, #12327751, transparent 86%);
+}
+.steps {
+  list-style: none;
+  display: grid;
+  gap: 32px;
+  position: relative;
+}
+
+/* Ambas líneas comparten sus extremos. scaleY revela solo la línea luminosa desde el primer círculo. */
+.steps::before,
+.steps::after {
+  content: "";
+  position: absolute;
+  top: var(--line-start, 28px);
+  height: var(--line-length, calc(66.667% - 17px));
+  left: var(--line-start, 26px);
+  width: 1px;
+  pointer-events: none;
+}
+.steps::before {
+  background: #739dde30;
+}
+.steps::after {
+  background: linear-gradient(#a6d2ff, #2456dc 38%, #6fb0ff);
+  box-shadow: 0 0 12px #3983ff;
+  opacity: 0.77;
+  transform-origin: top;
+  transform: scaleY(var(--line-progress, 1));
+  transition: transform 210ms ease-out;
+}
+.steps li {
+  display: flex;
+  position: relative;
+  z-index: 1;
+  gap: clamp(20px, 2vw, 35px);
+}
+.steps span {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  border-radius: 50%;
+  background: #071127;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  font:
+    400 1rem/1 var(--font-label),
+    Arial;
+  color: rgb(201 226 255 / calc(0.36 + 0.64 * var(--light, 1)));
+  border: 1px solid #243956;
+  transition: color 200ms ease-out;
+}
+.steps span::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 145%, #2860d6, #081838 78%);
+  border: 1px solid #649ded;
+  box-shadow:
+    0 0 26px #1454ea57,
+    inset 0 0 13px #5896ff30;
+  opacity: var(--light, 1);
+  transition: opacity 200ms ease-out;
+}
+.steps li > div {
+  opacity: var(--copy, 1);
+  translate: 0 calc(9px * (1 - var(--copy, 1)));
+  transition:
+    opacity 220ms ease-out,
+    translate 220ms ease-out;
+}
+.steps h3 {
+  font-size: clamp(1.24rem, 1.65vw, 1.86rem);
+  margin: 7px 0 9px;
+}
+.steps p {
+  font-size: var(--read);
+  color: var(--steel);
+  line-height: 1.55;
+  max-width: 31rem;
+}
+
+@media (max-width: 1080px) {
+  .who {
+    gap: 5%;
+  }
+}
+
+@media (max-width: 940px) {
+  .who {
+    grid-template-columns: 0.95fr 1fr;
+  }
+  .steps li {
+    gap: 17px;
+  }
+  .steps p {
+    font-size: 0.94rem;
+  }
+  .steps span {
+    width: 42px;
+    height: 42px;
+  }
+  .steps {
+    --line-start: 21px;
+  }
+}
+
+@media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  .who {
+    display: block;
+  }
+  .steps {
+    margin-top: 32px;
+  }
+}

@@ -1,0 +1,12 @@
+---
+import DialogHeader from './DialogHeader.astro';
+import Icon from './Icon.astro';
+---
+<dialog id="article" class="reading" aria-labelledby="artTitle">
+  <DialogHeader closeLabel="Cerrar artículo"><span>Blog de NITHOS</span></DialogHeader>
+  <article class="modalBody">
+    <h2 id="artTitle"></h2>
+    <div id="articleText"></div>
+    <button class="link" id="articleAction"><span></span> <Icon name="go" /></button>
+  </article>
+</dialog>

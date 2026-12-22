@@ -1,0 +1,365 @@
+/* Demo de alertas. La proporción de #mapFrame mantiene las capas del mapa y sus botones en el mismo sistema de coordenadas. */
+.endDemo {
+  padding: 18px 28px;
+  justify-content: space-between;
+  gap: 15px;
+}
+.endDemo p {
+  font-size: 0.93rem;
+}
+.endDemo .link {
+  flex: none;
+}
+.lab {
+  padding: 24px 26px 0;
+}
+.labIntro,
+.flex,
+.rule > div {
+  justify-content: space-between;
+  gap: 12px;
+}
+.labIntro h3 {
+  font-size: 1.73rem;
+}
+.labIntro p {
+  font-size: 0.939rem;
+  margin-top: 7px;
+}
+.labIntro button {
+  flex: none;
+}
+.labGrid {
+  display: grid;
+  grid-template-columns: 1.13fr 1fr;
+  align-items: start;
+  gap: 30px;
+  margin: 22px 0;
+}
+
+/* Cada lienzo cubre la misma caja. La capa de animación ignora el puntero para poder activar los puntos. */
+#mapFrame {
+  position: relative;
+  aspect-ratio: 2.06;
+  border: 1px solid #85b1ef40;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #08152d;
+}
+#mapFrame canvas,
+#stops {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+#assembly {
+  pointer-events: none;
+}
+.point {
+  position: absolute;
+  left: -19px;
+  top: -19px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  transition: none;
+}
+.point:hover,
+.point:focus-visible {
+  outline: 1px solid white;
+}
+.rule {
+  padding: 15px 0 0;
+}
+#minutes {
+  font-size: 1.02rem;
+  color: #a7d4ff;
+}
+#threshold {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 40px;
+  margin: 2px 0;
+  accent-color: #709aff;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.switch {
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  padding: 3px;
+  color: #c2cde3;
+  align-self: center;
+  justify-content: center;
+  flex: none;
+}
+.switch button,
+.routesTest button,
+.presets button {
+  border-radius: 22px;
+  min-height: 38px;
+  padding: 7px 13px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.switch [aria-pressed="true"],
+.presets [aria-pressed="true"],
+.routesTest [aria-pressed="true"] {
+  background: #2555bb;
+  color: #fff;
+  border-color: #7ca7ff;
+}
+.switch button:hover:not([aria-pressed="true"]),
+.routesTest button:not(:disabled):hover,
+.presets button:hover {
+  color: #fff;
+  background: #24509b;
+}
+.rule .presets {
+  gap: 8px;
+}
+.presets button,
+.routesTest button {
+  border: 1px solid var(--line2);
+  color: #c2d8f9;
+  flex: 1;
+  min-height: 42px;
+}
+.flex > b {
+  font-size: 1.14rem;
+  color: #b1d5ff;
+}
+.labInfo label {
+  margin-top: 13px;
+}
+#shipment {
+  height: 42px;
+}
+.schedules {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0;
+}
+.schedules p {
+  font-size: 0.84rem;
+}
+.schedules b {
+  display: block;
+  color: #fff;
+  font-size: 1.13rem;
+}
+#simOutcome {
+  min-height: 68px;
+  padding: 12px 14px;
+  background: #122952;
+  border: 1px solid #38619a74;
+  border-radius: 10px;
+  color: #d5eaff;
+  font-size: 0.92rem;
+  line-height: 1.47;
+}
+#simOutcome.alert {
+  background: #502d175e;
+  color: #ffd7a2;
+  border-color: #af7c48a8;
+}
+.routesTest {
+  gap: 8px;
+  margin-top: 13px;
+}
+#review {
+  margin-top: 6px;
+}
+#tableDemo {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+#tableDemo summary {
+  font-size: 0.966rem;
+  font-weight: 700;
+  color: #bcd8ff;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.tableFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.tableFilters select {
+  width: auto;
+  max-width: 100%;
+  font-size: 0.9rem;
+  height: 43px;
+  margin: 0;
+}
+#filteredInfo {
+  font-size: 0.9rem;
+  color: #abd0ff;
+}
+
+/* La columna central absorbe el ancho sobrante entre el código del pedido y su retraso. */
+.listDemo button {
+  display: grid;
+  grid-template-columns: 6em 1fr auto;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+  font-size: 0.91rem;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 13px;
+  border-radius: 6px;
+}
+.listDemo button[aria-pressed="true"] {
+  background: #153570;
+}
+.listDemo button:hover {
+  background: #112451;
+}
+.listDemo .late {
+  color: #ffc389;
+}
+.lab .endDemo {
+  padding-inline: 0;
+}
+
+@media (max-width: 1080px) {
+  .labGrid {
+    gap: 18px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .endDemo {
+    align-items: flex-start;
+  }
+  .endDemo p {
+    align-self: center;
+  }
+}
+
+@media (max-width: 940px) {
+  .labGrid {
+    grid-template-columns: 1fr;
+  }
+  .mapGroup {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .labInfo {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  .rule {
+    padding: 0;
+  }
+  .tableFilters select {
+    flex: 1;
+  }
+  #simOutcome {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  .endDemo {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mapGroup {
+    display: block;
+  }
+  .rule {
+    margin-top: 13px;
+  }
+  .labIntro {
+    align-items: flex-start;
+  }
+  .labIntro h3 {
+    font-size: 1.36rem;
+  }
+}
+
+@media (max-width: 570px) {
+  .lab {
+    padding: 18px 14px 0;
+  }
+  .labIntro {
+    display: block;
+    position: relative;
+  }
+  .labIntro .link {
+    position: absolute;
+    top: -8px;
+    right: 0;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+  .labIntro h3 {
+    font-size: 1.224rem;
+    margin-right: 88px;
+  }
+  .labIntro p,
+  .endDemo p {
+    font-size: 0.855rem;
+  }
+  .labGrid {
+    margin: 15px 0;
+  }
+  .labInfo .flex b,
+  .rule output {
+    font-size: 0.994rem;
+  }
+  .rule label,
+  .labInfo label {
+    font-size: 0.882rem;
+  }
+  .switch button,
+  .routesTest button,
+  .presets button {
+    padding-inline: 10px;
+    font-size: 0.81rem;
+  }
+  #threshold {
+    height: 43px;
+  }
+  .tableFilters {
+    gap: 9px;
+  }
+  .tableFilters select {
+    font-size: 0.84rem;
+    min-width: 120px;
+  }
+  .listDemo button {
+    grid-template-columns: auto 1fr auto;
+    font-size: 0.79rem;
+    gap: 8px;
+    padding-inline: 6px;
+  }
+  .endDemo {
+    padding: 17px 6%;
+  }
+  #simOutcome {
+    font-size: 0.876rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .rule label {
+    font-size: 0.82rem;
+  }
+  .switch button {
+    padding-inline: 8px;
+  }
+  .labIntro h3 {
+    font-size: 1.09rem;
+  }
+}

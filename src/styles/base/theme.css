@@ -1,0 +1,110 @@
+/* Las rutas /fonts parten de public/. Si cambias familia, formato o peso, revisa también las precargas en index.astro. */
+@font-face {
+  font-family: Michroma;
+  src: url(/fonts/michroma.ttf) format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Exo;
+  src: url(/fonts/exo.ttf) format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Exo;
+  src: url(/fonts/exo-700.ttf) format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url(/fonts/manrope.woff) format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url(/fonts/manrope-700.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* --bar mide la cabecera y también reserva espacio al navegar por anclas. --gutter es el margen horizontal de .wrap. */
+:root {
+  --ink: #030711;
+  --white: #f7faff;
+  --steel: #b8c7de;
+  --sky: #93c0ff;
+  --line: #96baff35;
+  --line2: #9abfff55;
+  --ease: cubic-bezier(0.18, 0.82, 0.23, 1);
+  --gutter: clamp(28px, 6.7vw, 155px);
+  --bar: clamp(75px, 10.7svh, 108px);
+  --pad: clamp(82px, 8.8vw, 151px);
+  --read: clamp(1rem, 1.14vw, 1.19rem);
+  --radius: 20px;
+  --font-body: Manrope;
+  --font-brand: Michroma;
+  --font-label: Exo;
+  --primary-button: linear-gradient(108deg, #477ffa, #2455dc 96%);
+  scroll-padding-top: var(--bar);
+  color-scheme: dark;
+  font:
+    16px/1.6 var(--font-body),
+    Arial,
+    sans-serif;
+  color: var(--white);
+  background: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: #52678d #060d1c;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --gutter: 5.4vw;
+  }
+}
+
+@media (max-width: 940px) {
+  :root {
+    --bar: 75px;
+  }
+}
+
+@media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  :root {
+    --gutter: 6.2vw;
+    --bar: 72px;
+    --pad: 76px;
+    --radius: 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  :root {
+    --bar: 65px;
+    --gutter: 5.2vw;
+  }
+}
+
+@media (min-width: 941px) and (max-height: 750px) {
+  :root {
+    --bar: 77px;
+  }
+}
+
+@media (max-width: 360px) and (max-height: 740px) {
+  :root {
+    --bar: 64px;
+  }
+}
+
+@media (min-width: 781px) and (max-height: 570px) and (orientation: landscape) {
+  :root {
+    --bar: 60px;
+  }
+}

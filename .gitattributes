@@ -1,0 +1,15 @@
+# Fuentes portables entre Windows, Linux y los entornos de compilación.
+* text=auto eol=lf
+
+# Conservar byte por byte los recursos binarios de la interfaz.
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.mp3 binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
