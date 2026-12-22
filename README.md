@@ -70,7 +70,7 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-La salida está en `dist/`. Es regenerable. Haz los cambios en `src/` o `public/` y vuelve a compilar. `netlify.toml` conserva `npm run build` y `dist` como directorio de publicación. El servidor local no procesa Netlify Forms. La vista previa sirve para inspeccionar la interfaz, no confirma una entrega de correo.
+En una compilación estática, la sincronización de tipos omite la preparación de dependencias de la barra de desarrollo. La salida está en `dist/`. Es regenerable. Haz los cambios en `src/` o `public/` y vuelve a compilar. `netlify.toml` conserva `npm run build` y `dist` como directorio de publicación. El servidor local no procesa Netlify Forms. La vista previa sirve para inspeccionar la interfaz, no confirma una entrega de correo.
 
 ## Pruebas
 
@@ -143,6 +143,10 @@ El repositorio contiene exclusivamente el sitio `nithos.com.mx`. Se versionan la
 `.gitignore` excluye dependencias instaladas, resultados de compilación, cachés, configuración local, credenciales y capturas. Los archivos de entorno reales se mantienen en cada equipo. Si en el futuro se necesita una plantilla `.env.example`, utiliza únicamente nombres y valores ficticios. `.gitattributes` normaliza el texto a LF y protege el contenido binario de las imágenes, fuentes y audio.
 
 Antes de confirmar cambios comprueba `git status --short --untracked-files=all`, `git diff --cached --stat` y `git diff --cached --check`. Añade explícitamente los archivos que hayas revisado. Un patrón de exclusión no retira archivos que Git ya conoce.
+
+## Licencia
+
+La licencia del proyecto se encuentra en [LICENSE](LICENSE). Las fuentes y los iconos de terceros conservan sus avisos de atribución.
 
 ## Estado de publicación
 

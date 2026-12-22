@@ -17,7 +17,7 @@ Una ruta, seis secciones y seis diálogos. Astro resuelve los componentes y los 
 | `docs/` | Guías actuales y notas históricas de diseño y validación. |
 | `dist/`, `.astro/`, `node_modules/` | Salida compilada, datos generados de Astro y paquetes instalados. No se editan a mano. |
 
-`astro.config.mjs` conserva la salida estática de Astro. `tsconfig.json` extiende el modo estricto de Astro. `package.json` define las tareas y `package-lock.json` fija las versiones resueltas. Netlify ejecuta `npm run build` y sirve `dist` según `netlify.toml`.
+`astro.config.mjs` conserva la salida estática de Astro. Durante la sincronización de tipos en producción, el complemento local `nithos:static-sync` evita que el servidor temporal precompile dependencias de la barra de desarrollo. Esto permite compilar en equipos que restringen el acceso a directorios superiores. El servidor de desarrollo mantiene la optimización habitual. `tsconfig.json` extiende el modo estricto de Astro. `package.json` define las tareas y `package-lock.json` fija las versiones resueltas. Netlify ejecuta `npm run build` y sirve `dist` según `netlify.toml`.
 
 ## De la compilación al primer clic
 
