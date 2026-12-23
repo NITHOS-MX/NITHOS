@@ -13,6 +13,7 @@ const mime = {
   '.css': 'text/css',
   '.js': 'text/javascript',
   '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
   '.mp3': 'audio/mpeg',
   '.ttf': 'font/ttf',
   '.woff': 'font/woff',
@@ -28,7 +29,7 @@ export function launchBrowser(engine = chromium) {
 
 export function createTestSite(browser, { reference, preview } = {}) {
   const base = preview || 'http://127.0.0.1:4599';
-  const root = resolve('dist');
+  const root = resolve(process.env.NITHOS_TEST_DIST || 'dist');
   async function openPage(options) {
     const page = await browser.newPage(options);
     // Solo las pruebas auxiliares de primer dibujo y paisaje aceptan NITHOS_URL.
@@ -40,7 +41,7 @@ export function createTestSite(browser, { reference, preview } = {}) {
       const useReference = url.pathname === '/' && reference;
       const file = useReference
         ? resolve(reference)
-        : resolve(root, '.' + (url.pathname === '/' ? '/index.html' : url.pathname));
+        : resolve(root, '.' + (url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname));
       if (!useReference && !file.startsWith(root + sep)) return route.abort();
       try {
         const body = await readFile(file);

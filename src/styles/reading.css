@@ -1,0 +1,220 @@
+/* Solo las páginas de lectura. La portada conserva su propia escena y cabecera. */
+body {
+  background: radial-gradient(ellipse 60% 40rem at 83% 12rem, #10275588, transparent);
+}
+.wrap {
+  max-width: 1220px;
+}
+header,
+footer,
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 3vw, 48px);
+}
+header {
+  min-height: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+.wordmark {
+  font: 1.5rem var(--font-brand), sans-serif;
+  letter-spacing: 0.14em;
+}
+header nav,
+.crumbs,
+footer {
+  color: var(--steel);
+}
+.headCTA {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line2);
+  padding: 12px 22px;
+}
+header a:hover,
+.crumbs a:hover,
+aside a:hover,
+.articleList a:hover h2 {
+  color: var(--sky);
+}
+.crumbs {
+  flex-wrap: wrap;
+  margin-top: 22px;
+  font-size: 0.88rem;
+  gap: 6px 12px;
+}
+.crumbs > * + *::before {
+  content: '/';
+  margin-right: 12px;
+  color: #7992ba;
+}
+.crumbs span {
+  color: var(--sky);
+}
+.readingIntro,
+.readingBody {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 5%;
+  padding-block: clamp(48px, 6vw, 92px);
+}
+.readingIntro {
+  position: relative;
+}
+.headline {
+  position: relative;
+  z-index: 1;
+}
+h1 {
+  margin: 20px 0;
+  font-size: clamp(2.4rem, 4.55vw, 4.6rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 55ch;
+}
+.orbitArt {
+  position: absolute;
+  z-index: 0;
+  left: 78%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 51%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  mask-image: radial-gradient(ellipse 49% 48%, #000 52%, transparent);
+  pointer-events: none;
+}
+.demoImage {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 18px 60px #0006;
+  border: 1px solid var(--line2);
+}
+.readingBody,
+.articleList {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.readingBody {
+  align-items: start;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: 10%;
+}
+.copy section + section,
+.copy .link {
+  margin-top: 2.4rem;
+}
+h2 {
+  font-size: clamp(1.45rem, 2.1vw, 2rem);
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.copy p,
+.articleList h2 + p {
+  font-size: clamp(1.04rem, 1.3vw, 1.18rem);
+  line-height: 1.8;
+  color: var(--steel);
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+aside a,
+.articleList a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 21px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+aside a svg,
+.articleList a svg {
+  color: var(--sky);
+}
+aside small {
+  display: block;
+  margin-top: 22px;
+  color: var(--steel);
+}
+.articleList a {
+  display: grid;
+  grid-template-columns: 24% 1fr auto;
+  padding-block: 38px;
+  font-weight: 400;
+}
+.articleList a:last-child {
+  border: none;
+}
+.articleList a svg {
+  width: 24px;
+  height: 24px;
+}
+footer {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-block: 40px;
+}
+footer .wordmark {
+  font-size: 1.08rem;
+  color: var(--white);
+}
+@media (max-width: 900px) {
+  header nav {
+    display: none;
+  }
+  .readingBody {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .articleList a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+  .articleList .kicker {
+    grid-column: 1 / -1;
+  }
+  .articleList a svg {
+    align-self: start;
+  }
+}
+@media (max-width: 760px) {
+  .wordmark {
+    font-size: 1.02rem;
+  }
+  .headCTA {
+    padding: 11px 14px;
+    font-size: 0.91rem;
+  }
+  .crumbs span,
+  .orbitArt {
+    display: none;
+  }
+  .readingIntro {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 36px;
+  }
+  .actions {
+    gap: 12px 22px;
+  }
+  .actions .btn {
+    white-space: normal;
+    text-align: center;
+    padding: 12px 19px;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 8.8vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+  footer {
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
+  }
+}

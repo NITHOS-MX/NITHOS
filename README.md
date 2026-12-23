@@ -1,8 +1,22 @@
-# NITHOS · nithos.com.mx
+# NITHOS · nithos.com.mx · 1.1.0
 
 NIT-2026-001 · Portafolio web corporativo en español. Inicio autorizado el 16 de diciembre de 2026. La base visual es el prototipo 9.5 con los cambios posteriores del sitio oficial.
 
-Astro genera una página estática con Inicio, Servicios, Proyectos, Nosotros, Blog y Contacto. El planeta, las partículas, las manos y los ejemplos se ejecutan en el navegador. Bruma y Alertas de retrasos usan datos ficticios. El visitante puede revisar y copiar un mensaje localmente. El formulario también admite Netlify Forms cuando el proveedor ha procesado la página.
+Astro genera 12 páginas estáticas. La portada conserva Inicio, Servicios, Proyectos, Nosotros, Blog y Contacto. Cada servicio, demo y guía tiene una dirección propia, y el blog tiene un índice. El planeta, las partículas, las manos y los ejemplos se ejecutan en el navegador. Bruma y Alertas de retrasos usan datos ficticios. El visitante puede revisar y copiar un mensaje localmente. El formulario también admite Netlify Forms cuando el proveedor ha procesado la página.
+
+## Páginas y buscadores
+
+| Contenido | Direcciones |
+| --- | --- |
+| Portada interactiva | `/` y los enlaces existentes como `/#servicios` |
+| Servicios | `/desarrollo-web/`, `/software-a-medida/`, `/automatizacion/`, `/integracion-de-sistemas/` y `/consultoria-tecnologica/` |
+| Proyectos de demostración | `/proyectos/bruma/` y `/proyectos/alertas-de-retrasos/` |
+| Blog | `/blog/` y las tres guías en `/blog/<nombre>/` |
+| Rastreo | `/robots.txt` y `/sitemap.xml` |
+
+La portada permite probar los ejemplos y leer versiones breves de las guías. Los enlaces de detalle funcionan sin JavaScript. Las fichas de servicio llevan al ejemplo correspondiente o al formulario con el tema seleccionado. Las fichas de proyecto abren la demo en la portada. No se envían datos al seguir esos enlaces.
+
+Cada documento incluye un título, descripción, URL canónica, tarjeta para redes y datos estructurados en español de México. La empresa figura como `Organization`. Los servicios, proyectos ficticios y artículos se identifican como `Service`, `CreativeWork` y `BlogPosting`. El paisaje y la vista previa de alertas disponen de variantes móviles. Los enlaces sociales solo se muestran cuando tienen una dirección configurada.
 
 ## Cambios principales de esta versión
 
@@ -80,6 +94,7 @@ Para la comprobación básica usa `npm run verify`. Ese comando encadena compila
 npm.cmd run build
 npm.cmd test
 npm.cmd run check
+npm.cmd run test:seo
 npm.cmd run test:browser
 npm.cmd run test:contact
 npm.cmd run test:services
@@ -93,6 +108,7 @@ npm.cmd run test:city
 | Comando después de `npm run` | Qué verifica |
 | --- | --- |
 | `check` | Diagnósticos de Astro y TypeScript. |
+| `test:seo` | Lectura sin JavaScript a 320, 390, 820 y 1366 px, enlaces de servicio, formulario, demos y retorno de foco. |
 | `test:browser` | Recarga, navegación, bienvenida, sonido, pausa, demostraciones, movimiento reducido y lectura sin JavaScript. |
 | `test:contact` | Formulario HTML, modo local, validación y respuestas simuladas de envío, error y reintento. |
 | `test:services` | Los cinco ejemplos, sus estados y su adaptación a siete anchos. |
@@ -102,7 +118,7 @@ npm.cmd run test:city
 | `test:paint` y `test:city` | Primer dibujo, respaldo estático, paisaje y orientación. |
 | `compare:views -- antes despues --clock` | Diferencias entre dos series de capturas guardadas. Consulta el procedimiento de [mantenimiento](docs/GUIA-MANTENIMIENTO.md). |
 
-`npm test` ejecuta `scripts/test.mjs` y `scripts/models.test.mjs` con el ejecutor de Node. Valida la geometría, el HTML compilado, los catálogos, las ventas ficticias, los retrasos y las reglas del formulario.
+`npm test` ejecuta `scripts/test.mjs`, `scripts/models.test.mjs` y `scripts/seo.test.mjs` con el ejecutor de Node. Valida la geometría, el HTML compilado, los catálogos, las ventas ficticias, los retrasos, las reglas del formulario, el mapa del sitio, los enlaces internos y los metadatos.
 
 ### Navegador de pruebas
 
@@ -123,8 +139,10 @@ Astro y Vite componen el HTML, el CSS y los módulos de cliente. TypeScript se u
 | Ruta | Qué encontrarás |
 | --- | --- |
 | [src/pages/index.astro](src/pages/index.astro) | Cabecera del documento, precargas, orden de secciones, diálogos, audio y arranque. |
+| `src/pages/[...path].astro`, `src/pages/blog.astro` y `src/layouts/Reading.astro` | Fichas, guías, índice del blog y diseño de lectura. |
+| `src/components/Seo.astro`, `src/pages/robots.txt.ts` y `src/pages/sitemap.xml.ts` | Metadatos, datos estructurados y archivos para buscadores. |
 | `src/components/` | Marcado de secciones, símbolos, diálogos y controles compartidos. |
-| `src/data/` | `services.json`, `articles.json`, `projects.json`, `navigation.ts` y `bruma.ts`. |
+| `src/data/` | `services.json`, `articles.json`, `projects.json`, `pages.ts`, `navigation.ts` y `bruma.ts`. |
 | [src/styles/nithos.css](src/styles/nithos.css) | Orden de las hojas globales. `noscript.css` se inserta por separado en el documento. |
 | [src/scripts/main.js](src/scripts/main.js) | Crea y conecta controladores. La carpeta `scene/` reúne estado, medidas, interacción y dibujo. |
 | `public/` | Imágenes, audio y fuentes originales. Los avisos de licencia están en `public/fonts/LICENCIAS.txt`. |
@@ -148,8 +166,10 @@ Antes de confirmar cambios comprueba `git status --short --untracked-files=all`,
 
 La licencia del proyecto se encuentra en [LICENSE](LICENSE). Las fuentes y los iconos de terceros conservan sus avisos de atribución.
 
-## Estado de publicación
+## Publicación y dominio
 
-La configuración de Netlify genera `dist/`. La detección del formulario y el correo de destino se validan en el proveedor antes de abrir el sitio al público. También siguen pendientes las direcciones de las redes oficiales, la revisión del año en el pie y la retirada deliberada de `noindex,nofollow` cuando se autorice la indexación. Las pruebas locales utilizan solicitudes simuladas y datos ficticios.
+Netlify ejecuta `npm run build` y publica `dist/`. La configuración toma la variable de compilación `URL` del sitio principal. En una compilación local sin esa variable usa [nithos.netlify.app](https://nithos.netlify.app/). El desarrollo y las vistas previas de Netlify emiten `noindex,follow`. La compilación de producción permite la indexación. En otro proveedor define `URL` con el origen HTTPS definitivo y `CONTEXT` con `production` solo al publicar.
 
-Mantén el código en Git, las tareas en el proyecto privado de GitHub, las decisiones en el expediente y las evidencias en el control. La publicación del código en GitHub y el despliegue del sitio son operaciones distintas.
+1. Revisa la vista previa de la rama y los enlaces de cada servicio. Comprueba la detección del formulario en Netlify y el correo de destino. Las pruebas de envío locales son simuladas.
+2. Al conectar el dominio propio, configúralo como principal en Netlify, comprueba HTTPS y vuelve a compilar. Verifica que los dominios alternativos redirijan al principal y que la etiqueta canónica, `robots.txt` y el mapa coincidan.
+3. Tras publicar, verifica el dominio en [Google Search Console](https://search.google.com/search-console/) y envía `sitemap.xml`. La indexación depende del buscador. Comprueba por separado la recepción de una consulta de prueba autorizada.

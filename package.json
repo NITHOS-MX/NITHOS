@@ -1,7 +1,7 @@
 {
   "name": "nithos-com-mx",
   "type": "module",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Portafolio web de NITHOS en Astro con demostraciones interactivas",
   "repository": {
@@ -14,7 +14,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "verify": "npm run build && npm test && npm run check",
-    "test": "node --test scripts/test.mjs scripts/models.test.mjs",
+    "test": "node --test scripts/test.mjs scripts/models.test.mjs scripts/seo.test.mjs",
+    "test:seo": "node scripts/seo-browser.mjs",
     "test:contact": "node scripts/browser.mjs --contact",
     "test:browser": "node scripts/browser.mjs",
     "test:services": "node scripts/browser.mjs --services",

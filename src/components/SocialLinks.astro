@@ -7,26 +7,21 @@ const networks = [
   { name: 'Instagram', icon: faInstagram, url: '' },
   { name: 'Facebook', icon: faFacebookF, url: '' },
   { name: 'YouTube', icon: faYoutube, url: '' },
-  { name: 'GitHub', icon: faGithub, url: '' },
+  { name: 'GitHub', icon: faGithub, url: 'https://github.com/NITHOS-MX/NITHOS' },
   { name: 'TikTok', icon: faTiktok, url: '' },
   { name: 'X', icon: faXTwitter, url: '' },
 ];
 ---
 <div class="socials" role="group" aria-label="Redes sociales de NITHOS">
-  {networks.map(({ name, icon, url }) => {
+  {networks.filter(network => network.url).map(({ name, icon, url }) => {
     const [width, height, , , paths] = icon.icon;
-    const Tag = url ? 'a' : 'button';
-    const attrs = url
-      ? { href: url, target: '_blank', rel: 'noopener noreferrer' }
-      : { type: 'button' as const, disabled: true };
-    const label = url ? name : name + ' · Próximamente';
     return (
-      <Tag {...attrs} aria-label={label} title={label}>
+      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
         <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true"
           data-credit="Font Awesome Free by Fonticons, Inc. https://fontawesome.com/license/free · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/">
           {[paths].flat().map(path => <path d={path} />)}
         </svg>
-      </Tag>
+      </a>
     );
   })}
 </div>
