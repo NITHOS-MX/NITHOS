@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { blog } from '../data/pages';
 import articles from '../data/articles.json';
 ---
 <section id="blog" class="section" aria-labelledby="blogHead">
@@ -10,14 +11,20 @@ import articles from '../data/articles.json';
     </div>
     <div class="guides">
       {articles.map(article => (
-        <button disabled data-requires-js class="story" data-story={article.id} aria-haspopup="dialog" aria-controls="article">
-          <span class="thumb" aria-hidden="true"><Icon name={article.icon} /></span>
-          <span><small>{article.category}</small><strong>{article.title}</strong></span>
-          <span class="minute">{article.duration}</span>
-          <Icon name="go" />
-        </button>
+        <div class="storyRow">
+          <button disabled data-requires-js class="story" data-story={article.id} aria-haspopup="dialog" aria-controls="article">
+            <span class="thumb" aria-hidden="true"><Icon name={article.icon} /></span>
+            <span><small>{article.category}</small><strong>{article.title}</strong></span>
+            <span class="minute">{article.duration}</span>
+            <Icon name="go" />
+          </button>
+          <a class="link" href={article.path} aria-label={'Leer la guía completa. ' + article.title}>
+            Guía completa <Icon name="arr" />
+          </a>
+        </div>
       ))}
     </div>
+    <a class="link blogIndex" href={blog.path}>Todas las guías <Icon name="go" /></a>
     {/* Astro escapa los textos. El navegador guarda cada fragmento sin mostrarlo
         hasta que articles.js lo copia dentro del diálogo compartido. */}
     {articles.map(article => (
@@ -34,6 +41,7 @@ import articles from '../data/articles.json';
             <p>{body}</p>
           </Fragment>
         ))}
+        <a class="link" href={article.path}>Leer la guía completa <Icon name="arr" /></a>
       </template>
     ))}
   </div>

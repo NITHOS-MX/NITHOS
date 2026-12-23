@@ -3,24 +3,61 @@
     "variant": "lodge",
     "dialog": "website",
     "category": "Página web",
+    "topic": "web",
     "icon": "site",
     "title": "Bruma · Cabañas en Santiago",
     "description": "Compara las cabañas y planea una estancia en la sierra.",
     "action": "Visitar Bruma",
     "image": "/images/scene-3.webp",
+    "alt": "Cabaña entre pinos al atardecer en la sierra de Santiago",
     "width": 1280,
-    "height": 810
+    "height": 810,
+    "path": "/proyectos/bruma/",
+    "summary": "Explora Bruma, una demostración de NITHOS para comparar cabañas en Santiago, Nuevo León, y preparar una consulta de disponibilidad con datos ficticios.",
+    "details": [
+      {
+        "heading": "Elegir una cabaña desde el celular",
+        "body": "En Bruma, el visitante puede ver la sierra por la mañana, al atardecer y de noche. Al comparar las dos cabañas encuentra la capacidad y los servicios de cada una junto al botón de selección."
+      },
+      {
+        "heading": "De la comparación a la consulta",
+        "body": "Selecciona una cabaña y revisa cómo cambia el resumen de tu estancia. Vuelve a la otra opción y fíjate qué información se conserva. Así puedes explorar la experiencia de un huésped sin hacer una reserva real."
+      },
+      {
+        "heading": "Cómo se adaptaría a un alojamiento real",
+        "body": "El siguiente paso sería definir de dónde viene la disponibilidad, cómo se calculan las tarifas y quién confirma cada solicitud. El ejemplo no consulta un calendario de reservas real ni procesa pagos."
+      }
+    ]
   },
   {
     "variant": "routes",
     "dialog": "demo",
     "category": "Software a medida",
+    "topic": "app",
     "icon": "code",
     "title": "Alertas de retrasos",
     "description": "Simula un retraso y decide cuándo debe recibir una alerta tu equipo.",
     "action": "Probar las alertas",
     "image": "/images/alertas-preview.webp",
+    "alt": "Mapa de entregas simuladas con alertas de retraso",
+    "mobileImage": "/images/alertas-preview-movil.webp",
     "width": 1254,
-    "height": 756
+    "height": 756,
+    "path": "/proyectos/alertas-de-retrasos/",
+    "summary": "Prueba una demo de software logístico con entregas simuladas en el área de Monterrey. Ajusta el límite de retraso y observa qué pedidos generan alertas.",
+    "details": [
+      {
+        "heading": "¿Qué pedido requiere una llamada?",
+        "body": "El mapa reúne entregas ficticias con distintos tiempos de retraso. El equipo puede revisar cada pedido y decidir a partir de qué minuto le interesa recibir una alerta."
+      },
+      {
+        "heading": "Prueba tres límites",
+        "body": "Con los datos iniciales, fija el límite en 5 minutos para ver dos alertas. Súbelo a 15 y quedará una. Con 30 desaparecen ambas, porque la regla se activa solo cuando se supera el límite."
+      },
+      {
+        "heading": "Una regla para tu operación",
+        "body": "En un sistema real acordaríamos de qué fuente tomar la hora prometida, a quién avisar y qué hacer cuando la entrega se complete. Esta simulación local no rastrea vehículos ni envía notificaciones reales."
+      }
+    ]
   }
 ]

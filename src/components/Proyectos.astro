@@ -13,40 +13,47 @@ import projects from '../data/projects.json';
     </div>
     <div class="gallery">
       {projects.map(project => (
-        <button
-          disabled data-requires-js
-          class:list={['project', project.variant]}
-          data-open={project.dialog}
-          aria-controls={project.dialog}
-          aria-haspopup="dialog"
-        >
-          {/* Las portadas se decodifican antes del scroll. Conservamos las
-              dimensiones intrínsecas para evitar saltos durante su carga. */}
-          <span class="cover" aria-hidden="true">
-            {project.variant === 'lodge' ? (
-              <Fragment>
-                <span class="lodgeArt">
-                  <img src={project.image} alt="" width={project.width} height={project.height}
+        <div class="projectGroup">
+          <button
+            disabled data-requires-js
+            class:list={['project', project.variant]}
+            data-open={project.dialog}
+            aria-controls={project.dialog}
+            aria-haspopup="dialog"
+          >
+            {/* Las portadas se decodifican antes del scroll. Conservamos las
+                dimensiones intrínsecas para evitar saltos durante su carga. */}
+            <span class="cover" aria-hidden="true">
+              {project.variant === 'lodge' ? (
+                <Fragment>
+                  <span class="lodgeArt">
+                    <img src={project.image} alt="" width={project.width} height={project.height}
+                      decoding="async" fetchpriority="low" />
+                  </span>
+                  <span class="bruma">Bruma<span> C A B A Ñ A S</span></span>
+                </Fragment>
+              ) : (
+                <Fragment>
+                  <img id={project.variant === 'routes' ? 'sampleArt' : undefined}
+                    src={project.image} alt="" width={project.width} height={project.height}
+                    srcset={project.mobileImage && (project.mobileImage + ' 720w, ' + project.image + ' ' + project.width + 'w')}
+                    sizes="(max-width: 780px) 90vw, (max-width: 1750px) 43vw, 730px"
                     decoding="async" fetchpriority="low" />
-                </span>
-                <span class="bruma">Bruma<span> C A B A Ñ A S</span></span>
-              </Fragment>
-            ) : (
-              <Fragment>
-                <img id={project.variant === 'routes' ? 'sampleArt' : undefined}
-                  src={project.image} alt="" width={project.width} height={project.height}
-                  decoding="async" fetchpriority="low" />
-                <span class="demoStamp"><Icon name="play" /> Demo de software</span>
-              </Fragment>
-            )}
-          </span>
-          <span class="caption">
-            <span class="category"><Icon name={project.icon} /> {project.category}</span>
-            <strong>{project.title}</strong>
-            <span>{project.description}</span>
-            <span class="link">{project.action} <Icon name="go" /></span>
-          </span>
-        </button>
+                  <span class="demoStamp"><Icon name="play" /> Demo de software</span>
+                </Fragment>
+              )}
+            </span>
+            <span class="caption">
+              <span class="category"><Icon name={project.icon} /> {project.category}</span>
+              <strong>{project.title}</strong>
+              <span>{project.description}</span>
+              <span class="link">{project.action} <Icon name="go" /></span>
+            </span>
+          </button>
+          <a href={project.path} class="link" aria-label={'Conocer el proyecto ' + project.title}>
+            Conocer el proyecto <Icon name="arr" />
+          </a>
+        </div>
       ))}
     </div>
   </div>

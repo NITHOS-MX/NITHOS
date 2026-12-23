@@ -1,0 +1,19 @@
+---
+import Reading from '../layouts/Reading.astro';
+import Icon from '../components/Icon.astro';
+import articles from '../data/articles.json';
+---
+<Reading>
+  <div class="articleList">
+    {articles.map(article => (
+      <a href={article.path}>
+        <p class="kicker">{article.category}</p>
+        <div>
+          <h2>{article.title}</h2>
+          <p>{article.intro}</p>
+        </div>
+        <Icon name="go" />
+      </a>
+    ))}
+  </div>
+</Reading>

@@ -27,8 +27,9 @@ try {
     });
     const errors = [];
     page.on('pageerror', (err) => errors.push(err.message));
+    const landscape = width <= 600 ? 'monterrey-noche-movil.webp' : 'monterrey-noche.webp';
     const loaded = page.waitForResponse(
-      (r) => r.url().endsWith('/images/monterrey-noche.webp') && r.ok(),
+      (r) => r.url().endsWith('/images/' + landscape) && r.ok(),
     );
     await page.goto(base + (mode === 'lite' ? '/?lite' : '/'));
     await loaded;

@@ -21,7 +21,18 @@
       }
     ],
     "action": "Quiero una página web",
-    "topic": "web"
+    "topic": "web",
+    "path": "/blog/que-busca-un-cliente-en-tu-sitio-web/",
+    "details": [
+      {
+        "heading": "Una prueba con tu teléfono",
+        "body": "Abre la página de un servicio y cubre el menú con la mano. Lee el primer título y el botón principal. Si ambos dicen algo genérico como «Bienvenido» y «Ver más», prueba con «Reparamos frenos en Guadalupe» y «Cotizar una revisión»."
+      },
+      {
+        "heading": "Cómo saber qué falta",
+        "body": "Comparte el enlace con alguien que nunca haya visitado tu negocio. Pídele que te diga qué servicio contrataría y qué datos necesitaría para cotizar. Si tiene que preguntarte por la zona de atención, ya sabes qué dato agregar antes del formulario."
+      }
+    ]
   },
   {
     "id": "1",
@@ -45,7 +56,18 @@
       }
     ],
     "action": "Quiero automatizar una tarea",
-    "topic": "auto"
+    "topic": "auto",
+    "path": "/blog/que-tarea-automatizar-primero/",
+    "details": [
+      {
+        "heading": "Ponle tiempo al ahorro",
+        "body": "Supón que el cierre toma 25 minutos de lunes a viernes. Son 125 minutos por semana. Si después de automatizarlo tardas 10 minutos diarios en revisar excepciones, recuperas 75 minutos semanales. Descuenta también el tiempo que dedicarás a mantener la solución."
+      },
+      {
+        "heading": "Cuándo conviene esperar",
+        "body": "Si dos personas hacen el mismo cierre y llegan a cifras distintas, averigua primero cómo contabiliza cada una los anticipos. Documenta el criterio acordado y repite la prueba antes de convertir esa regla en código."
+      }
+    ]
   },
   {
     "id": "2",
@@ -69,6 +91,17 @@
       }
     ],
     "action": "Abrir la demo de software",
-    "dialog": "demo"
+    "dialog": "demo",
+    "path": "/blog/cuando-activar-alertas-de-retraso/",
+    "details": [
+      {
+        "heading": "Qué debería incluir el aviso",
+        "body": "Compara «Entrega atrasada» con «Pedido de García, 30 minutos de retraso, falta confirmar nueva hora». El segundo mensaje ayuda al operador a decidir a quién llamar y qué preguntar."
+      },
+      {
+        "heading": "Cómo ajustar el límite",
+        "body": "Durante un turno, anota cuántos avisos motivaron una llamada útil y cuántas entregas requirieron atención antes de recibir el aviso. Si los pedidos urgentes se quedan fuera, prueba un límite distinto para esa categoría. Puedes practicar con las entregas ficticias de la demo."
+      }
+    ]
   }
 ]

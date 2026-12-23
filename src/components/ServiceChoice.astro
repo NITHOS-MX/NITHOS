@@ -24,6 +24,9 @@ const panelId = `explain${index}`;
   </h3>
   <div id={panelId} class="detail" hidden={!expanded}>
     <p>{service.description}</p>
-    <button data-talk={service.topic} class="link">{service.action} <Icon name="go" /></button>
+    <div class="serviceLinks">
+      <a href={service.path} class="link" aria-label={'Conocer más sobre ' + service.title}>Conocer más <Icon name="arr" /></a>
+      <button data-talk={service.topic} class="link">{service.action} <Icon name="go" /></button>
+    </div>
   </div>
 </div>

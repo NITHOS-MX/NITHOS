@@ -3,13 +3,22 @@
   margin-top: clamp(37px, 4.5vw, 73px);
   border-top: 1px solid var(--line);
 }
+.blogIndex {
+  margin-top: 24px;
+}
+.storyRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+}
 .story {
   display: flex;
   align-items: center;
   gap: clamp(25px, 2.44vw, 51px);
   width: 100%;
   min-height: 123px;
-  border-bottom: 1px solid var(--line);
   padding: 25px 2px;
   text-align: left;
 }
@@ -41,11 +50,11 @@
   transform: rotate(-3deg);
   transition: transform 0.46s var(--ease);
 }
-.story:nth-child(2) .thumb {
+.storyRow:nth-child(2) .thumb {
   background: radial-gradient(ellipse at 95% 10%, #6644d5bf, transparent 81%), #0d1640;
   transform: rotate(4deg);
 }
-.story:last-child .thumb {
+.storyRow:last-child .thumb {
   background: radial-gradient(ellipse at 90% 110%, #4686ba, transparent 81%), #0b2850;
 }
 .story:hover .thumb {
@@ -71,10 +80,17 @@
 }
 
 @media (max-width: 780px), (max-width: 940px) and (orientation: portrait) {
+  .storyRow {
+    display: block;
+    padding-bottom: 10px;
+  }
+  .storyRow > a {
+    margin-left: 68px;
+  }
   .story {
     gap: 16px;
     min-height: 95px;
-    padding: 24px 0;
+    padding: 20px 0 0;
   }
   .story .thumb {
     width: 52px;
@@ -102,6 +118,9 @@
 }
 
 @media (max-width: 390px) {
+  .storyRow > a {
+    margin-left: 53px;
+  }
   .story {
     gap: 11px;
   }

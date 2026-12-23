@@ -1,0 +1,89 @@
+---
+import services from '../data/services.json';
+import { blog, type Detail } from '../data/pages';
+
+interface Props {
+  title: string;
+  description: string;
+  page?: Detail;
+}
+
+const { title, description, page } = Astro.props;
+const base = Astro.site!;
+const absolute = (path: string) => new URL(path, base).href;
+// Ignorar parámetros de demos, anclas y el host de la vista previa.
+const canonical = absolute(Astro.url.pathname.replace(/\/?$/, '/'));
+const indexable = import.meta.env.PROD && import.meta.env.NITHOS_INDEXABLE;
+const image = absolute('/images/nithos.jpg');
+const organization = { '@id': absolute('/#organization') };
+const website = { '@id': absolute('/#website') };
+const areaServed = { '@type': 'City', name: 'Monterrey, Nuevo León, México' };
+const entity = { '@id': canonical + '#contenido' };
+const graph: object[] = [
+  {
+    ...organization, '@type': 'Organization', name: 'NITHOS', url: base.href,
+    areaServed, image,
+  },
+  {
+    ...website, '@type': 'WebSite', name: 'NITHOS', url: base.href,
+    publisher: organization, inLanguage: 'es-MX',
+  },
+  {
+    '@id': canonical + '#pagina', '@type': canonical === absolute(blog.path) ? 'CollectionPage' : 'WebPage',
+    name: title, description, url: canonical, isPartOf: website, inLanguage: 'es-MX',
+    ...(page && { mainEntity: entity, breadcrumb: { '@id': canonical + '#ruta' } }),
+  },
+];
+
+if (canonical === base.href || page?.kind === 'service') {
+  for (const service of services) {
+    if (page && service.path !== page.path) continue;
+    graph.push({
+      '@type': 'Service', '@id': absolute(service.path) + '#contenido',
+      url: absolute(service.path), name: service.heading, serviceType: service.title,
+      description: service.summary, provider: organization, areaServed,
+    });
+  }
+}
+if (page) {
+  if (page.kind !== 'service') {
+    graph.push({
+      ...entity, '@type': page.kind === 'article' ? 'BlogPosting' : 'CreativeWork',
+      name: page.title, headline: page.title, description, url: canonical,
+      author: organization, publisher: organization, inLanguage: 'es-MX',
+      image: page.kind === 'project' ? absolute(page.project.image) : image,
+      mainEntityOfPage: { '@id': canonical + '#pagina' },
+    });
+  }
+  graph.push({
+    '@type': 'BreadcrumbList', '@id': canonical + '#ruta',
+    itemListElement: [
+      { name: 'Inicio', item: base.href },
+      { name: page.category, item: absolute(page.parent) },
+      { name: page.title, item: canonical },
+    ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
+  });
+}
+const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={indexable ? 'index,follow' : 'noindex,follow'} />
+<link rel="canonical" href={canonical} />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:site_name" content="NITHOS" />
+<meta property="og:type" content={page?.kind === 'article' ? 'article' : 'website'} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="NITHOS. Páginas web y software a tu medida en Monterrey, México." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<script type="application/ld+json" is:inline set:html={structuredData}></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23081638'/%3E%3Cpath d='M10 36V12h2l24 24h2V12' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">

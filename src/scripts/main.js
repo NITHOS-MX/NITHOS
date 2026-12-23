@@ -120,3 +120,11 @@ surface.loadPlanet();
 warmHandsInBackground(hands);
 bindControls(elements, state, intro, motionPreference, invalidate);
 if (root.classList.contains('arriving')) intro.startIntro();
+
+// Los enlaces de las fichas solo pueden abrir las dos demos publicadas.
+// Reutilizar el botón real permite devolverle el foco al cerrar con Escape.
+if (location.hash === '#proyectos') {
+  const requested = new URLSearchParams(location.search).get('demo');
+  const trigger = findAll('.project[data-open]').find(button => button.dataset.open === requested);
+  if (trigger) openDialog(trigger.dataset.open, trigger);
+}

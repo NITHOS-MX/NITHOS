@@ -1,0 +1,40 @@
+---
+import Reading from '../layouts/Reading.astro';
+import Icon from '../components/Icon.astro';
+import { blog, pages, type Detail } from '../data/pages';
+
+export function getStaticPaths() {
+  return pages.map(page => ({
+    params: { path: page.path.slice(1, -1) },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: Detail;
+}
+
+const { page } = Astro.props;
+---
+<Reading {page}>
+  <div class="readingBody">
+    <div class="copy">
+      {page.sections.map(({ heading, body }) => (
+        <section>
+          <h2>{heading}</h2>
+          <p>{body}</p>
+        </section>
+      ))}
+      <a class="link" href={page.target}>{page.action} <Icon name="go" /></a>
+    </div>
+    <aside aria-label="Contenido relacionado">
+      <p class="kicker">Sigue explorando</p>
+      {page.related.map(item => (
+        <a href={item.path}>{item.title}<Icon name="arr" /></a>
+      ))}
+      <a href={blog.path}>Todas las guías<Icon name="arr" /></a>
+      {page.kind !== 'article' && <a href={page.parent}>Más {page.category.toLowerCase()}<Icon name="arr" /></a>}
+      {page.kind === 'project' && <small>Proyecto de demostración con datos ficticios. La interacción requiere JavaScript.</small>}
+    </aside>
+  </div>
+</Reading>

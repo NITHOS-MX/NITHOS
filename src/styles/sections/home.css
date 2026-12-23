@@ -53,6 +53,11 @@
   left: -3%;
   background: url(/images/monterrey-noche.webp) center center/100% 100% no-repeat;
 }
+@media (max-width: 600px) {
+  #space #valley {
+    background-image: url(/images/monterrey-noche-movil.webp);
+  }
+}
 #space .ground {
   background:
     linear-gradient(to bottom, transparent 88%, #03071118 94%, var(--ink) 100%),

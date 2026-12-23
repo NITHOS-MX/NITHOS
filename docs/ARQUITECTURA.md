@@ -7,6 +7,9 @@ Una ruta, seis secciones y seis diálogos. Astro resuelve los componentes y los 
 | Ruta | Responsabilidad |
 | --- | --- |
 | `src/pages/index.astro` | Crea la ruta `/`, los metadatos, las precargas y el orden del documento. Inserta las excepciones tempranas y el reproductor. |
+| `src/data/pages.ts` y `src/pages/[...path].astro` | Preparan las rutas estáticas y el contenido relacionado a partir de los tres catálogos. |
+| `src/pages/blog.astro` y `src/layouts/Reading.astro` | El índice, los artículos y las fichas comparten una plantilla ligera sin el motor de animaciones. |
+| `src/components/Seo.astro` | Genera metadatos y JSON-LD para cada documento. El mapa y `robots.txt` usan el mismo origen público de Astro. |
 | `src/components/` | Genera el marcado. Las propiedades de los componentes se validan durante el desarrollo. |
 | `src/data/` | Catálogos que Astro transforma en HTML. No requieren peticiones al cargar la página. |
 | `src/scripts/` | Controladores de interfaz, reglas puras, audio y motores de dibujo. |
@@ -61,7 +64,7 @@ En `src/components/` los archivos siguientes tienen extensión `.astro`.
 | `Contacto`, `DialogConfirm` y `DialogPreview` | El formulario reutiliza etiquetas y ejemplos de `services.json`. Los diálogos confirman acciones destructivas locales y presentan el texto para copiar. |
 | `DialogHeader`, `DialogAbout` | Cabecera con slot y botón de cierre compartida por cinco diálogos. Acerca del sitio presenta contadores de la visita. |
 | `DialogDemo` y `DialogWebsite` | Mapa de entregas y página de Bruma. `bruma.ts` contiene los enlaces, cabañas y experiencias. Bruma necesita su propia cabecera con navegación interna. |
-| `Footer` y `SocialLinks` | Reutilizan los servicios y enlaces de sección. Los iconos de marcas provienen de Font Awesome. Las redes sin URL se muestran deshabilitadas. |
+| `Footer` y `SocialLinks` | Reutilizan los servicios y enlaces de sección. Los iconos de marcas provienen de Font Awesome. Solo se muestran las redes con URL configurada. |
 
 ## Archivos del navegador
 

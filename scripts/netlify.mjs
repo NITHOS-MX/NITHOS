@@ -66,13 +66,11 @@ export async function testContact(openPage, base) {
       await field('idea').fill(idea);
     };
     await open();
+    assert.equal(await page.locator('.socials button:disabled').count(), 0);
     assert.deepEqual(
-      await page
-        .locator('.socials button:disabled')
-        .evaluateAll((nodes) => nodes.map((node) => node.title.split(' · ')[0])),
-      ['WhatsApp', 'Instagram', 'Facebook', 'YouTube', 'GitHub', 'TikTok', 'X'],
+      await page.locator('.socials a').evaluateAll(nodes => nodes.map(node => node.href)),
+      ['https://github.com/NITHOS-MX/NITHOS'],
     );
-    assert.equal(await page.locator('.socials [href]').count(), 0);
     await send();
     assert.equal(await page.locator('#message [aria-invalid="true"]').count(), 4);
     await fill();

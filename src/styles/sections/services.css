@@ -134,6 +134,11 @@
   font-size: var(--read);
   text-wrap: pretty;
 }
+.serviceLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
 .detail .link {
   margin-top: 7px;
 }

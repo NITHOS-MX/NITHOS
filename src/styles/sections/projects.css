@@ -10,8 +10,12 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(22px, 2.65vw, 59px);
 }
+.projectGroup > .link {
+  margin-top: 4px;
+}
 .project {
   display: block;
+  width: 100%;
   text-align: left;
   position: relative;
   min-width: 0;

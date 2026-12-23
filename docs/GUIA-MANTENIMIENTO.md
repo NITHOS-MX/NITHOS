@@ -17,7 +17,9 @@ Trabaja desde la raíz de `nithos.com.mx`. Ejecuta `npm run dev` y abre la direc
 | Tarjetas o ejemplos de Servicios | `src/styles/sections/services.css` y `src/styles/components/service-examples.css` | `.choice`, `.detail`, `#mini` |
 | Ventanas, demo de alertas o Bruma | `src/styles/components/dialogs.css`, `src/styles/demos/alerts.css` y `bruma.css` | `.modalBody`, `#demo`, `#website` |
 | Enlaces sociales o año del pie | `src/components/SocialLinks.astro` y `Footer.astro` | Destino de cada red y `.footerBase` |
-| Título de pestaña, descripción e indexación | `src/pages/index.astro` | `<title>`, `description`, `robots` |
+| Título, descripción e indexación | `src/components/Seo.astro`, `astro.config.mjs` | `URL`, `CONTEXT`, `canonical` y `robots` |
+| Contenido y ruta de una ficha | `src/data/` y `src/data/pages.ts` | `path`, `summary`, `details` y `related` |
+| Diseño de las páginas de lectura | `src/layouts/Reading.astro` y `src/styles/reading.css` | `.readingIntro`, `.readingBody` y `.articleList` |
 | Audio | `src/pages/index.astro` y `src/scripts/audio.js` | `#orbita`, `data-src`, `sectionVolumes`, `playNote()` |
 
 ## 1. Cambiar color, fuente o tamaño
@@ -44,11 +46,17 @@ La variable se redefine solo en el elemento que tiene las dos clases dentro de `
 4. Comprueba el menú con Tab y Escape, la transición de orientación, los botones con texto largo, las imágenes y la sección siguiente. En Consola, `document.documentElement.scrollWidth > document.documentElement.clientWidth` detecta un posible desbordamiento horizontal. Ocultar el desbordamiento no corrige el elemento demasiado ancho.
 5. Para una regresión móvil ejecuta `npm run test:views`, `npm run test:interaction` y la prueba de la sección afectada después de compilar.
 
+### Rutas y metadatos
+
+Cada registro de servicio, proyecto o guía tiene un `path` único que empieza y termina en barra. Conserva las rutas publicadas. Si una cambia, configura una redirección permanente desde la anterior. El catálogo alimenta las fichas, los enlaces y el mapa del sitio. `details` contiene bloques de texto con `heading` y `body`. En las guías, `sections` se usa también en el diálogo breve de la portada.
+
+Tras cambiar el número de páginas, actualiza los recuentos en `scripts/seo.test.mjs` y `scripts/seo-browser.mjs`. Ejecuta `npm run verify` y `npm run test:seo`. Para comprobar un dominio sin modificar DNS o Netlify, define `URL` y `CONTEXT` en la terminal antes de compilar. Elige `deploy-preview` para la revisión y `production` para probar la salida pública. Elimina las variables de prueba al terminar.
+
 ## 3. Agregar o editar un servicio
 
 Si cambias únicamente texto, empieza en `src/data/services.json`. Para añadir una opción funcional hay que enlazar el catálogo, su demostración y Contacto.
 
-1. Añade al final un objeto con `icon`, `title`, `subtitle`, `description`, `topic`, `action`, `example` y `label`. Usa un tema corto, único y estable, por ejemplo `inventory`. Evita los valores reservados `closed`, `alert` y `other`. Comprueba que `Symbols.astro` defina el icono.
+1. Añade al final un objeto con `icon`, `title`, `subtitle`, `description`, `topic`, `action`, `example`, `label`, `path`, `heading`, `summary` y `details`. Usa un tema corto, único y estable, por ejemplo `inventory`. Evita los valores reservados `closed`, `alert` y `other`. Comprueba que `Symbols.astro` defina el icono.
 2. `Servicios.astro` recorre el catálogo. `ServiceChoice.astro` crea los pares `svc0` y `explain0`, y así sucesivamente. `Footer.astro` enlaza por índice. Insertar una fila en medio cambia el significado de anclas anteriores. `Contacto.astro` usa el tema como valor del selector, `label` como texto y `example` como sugerencia.
 3. En `src/components/ServiceExamples.astro` añade dentro de `#mini` un panel hermano con `data-example="inventory"` y `hidden`. El panel `closed` corresponde al acordeón cerrado. Evita duplicar los ID de controles. Un resultado dinámico puede anunciarse con `role="status"`.
 4. En `src/scripts/service-examples.js` define una función como `setupInventory()` y ejecútala una vez en `createServiceExamples()` si hay interacción. El cambio de tema ya muestra el panel correspondiente. `services.js → selectService()` y `placeExample()` gestionan la selección y el traslado de la maqueta en móvil.
@@ -62,6 +70,10 @@ Añade un registro en `src/data/articles.json`. El siguiente es un ejemplo de es
 ```json
 {
   "id": "inventory-check",
+  "path": "/blog/cuando-revisar-el-inventario/",
+  "details": [
+    { "heading": "Prueba con un producto", "body": "Repite la revisión después de una devolución y registra la diferencia." }
+  ],
   "icon": "site",
   "category": "Operación",
   "title": "¿Cuándo conviene revisar el inventario?",
@@ -83,7 +95,7 @@ Abre dos artículos diferentes y vuelve a abrir el primero. Revisa que no se acu
 
 ## 5. Agregar un proyecto
 
-1. Coloca la portada optimizada en `public/images/`. Registra en `src/data/projects.json` los campos `variant`, `dialog`, `category`, `icon`, `title`, `description`, `action`, `image`, `width` y `height`. Las dimensiones son las del archivo original. La URL parte de `/images/`.
+1. Coloca la portada optimizada en `public/images/`. Registra en `src/data/projects.json` los campos `path`, `topic`, `summary`, `details`, `alt`, `variant`, `dialog`, `category`, `icon`, `title`, `description`, `action`, `image`, `width` y `height`. Las dimensiones son las del archivo original. Si hay una versión de 720 px, añade su ruta en `mobileImage`. La URL parte de `/images/`.
 2. `Proyectos.astro` usa `lodge` para Bruma y `routes` para la vista de alertas con `#sampleArt`. Usa una variante nueva para una tercera demo. Por defecto recibe la presentación de software. Si necesita otra, adapta `.cover` y `.gallery` en `sections/projects.css` y revisa el texto que actualmente presenta dos proyectos.
 3. Para un nuevo diálogo toma `DialogAbout.astro` como referencia de estructura. Asigna al `<dialog>` el mismo ID que en `dialog`, enlaza `aria-labelledby` con su título y conserva `DialogHeader`, `data-close` y `.modalBody`. Importa el componente en `src/pages/index.astro` y colócalo junto a los diálogos existentes.
 4. `dialogs.js → openDialog()` recibe el destino de `data-open`. Registra en `main.js` solo la inicialización adicional que necesite la demo. Usa datos ficticios. Si es otra cabaña de Bruma, edita `src/data/bruma.ts` y revisa `cabins.js`, sin agregar un nuevo diálogo.

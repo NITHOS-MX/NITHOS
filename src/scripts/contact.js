@@ -46,6 +46,13 @@ async function sendInquiry(data) {
 export function createContact(context) {
   const form = find('#message');
   const topic = find('#theme');
+  // Solo se admite un servicio del catálogo. Una elección restaurada por
+  // el navegador y el mensaje del visitante siempre tienen prioridad.
+  if (!topic.value && location.hash === '#contacto') {
+    const requested = new URLSearchParams(location.search).get('servicio');
+    const option = [...topic.options].find(item => item.dataset.example && item.value === requested);
+    if (option) topic.value = option.value;
+  }
   const idea = find('#idea');
   const fieldNote = find('#fieldNote');
   const email = find('#email');

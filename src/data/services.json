@@ -7,7 +7,24 @@
     "topic": "web",
     "action": "Hablar de mi sitio web",
     "example": "Quiero una página web donde mis clientes puedan conocer mis servicios y solicitar una cotización desde su celular.",
-    "label": "Página web"
+    "label": "Página web",
+    "path": "/desarrollo-web/",
+    "heading": "Desarrollo web en Monterrey",
+    "summary": "Diseñamos páginas web para que tus clientes conozcan tus servicios, vean ejemplos de tu trabajo y pidan una cotización desde el celular.",
+    "details": [
+      {
+        "heading": "Qué necesita saber tu cliente",
+        "body": "Imagina que tienes un taller en Monterrey. Quien llega desde Google quiere confirmar que reparas su modelo, saber en qué zona trabajas y pedir un presupuesto. Podemos organizar la portada alrededor de esas tres preguntas."
+      },
+      {
+        "heading": "Del servicio a la cotización",
+        "body": "Cada servicio puede tener una página con fotos propias, alcance y preguntas frecuentes. Si alguien pide una cotización desde ahí, el formulario puede llevar el servicio seleccionado para que el cliente solo tenga que explicar su caso."
+      },
+      {
+        "heading": "Qué preparar para empezar",
+        "body": "Elige el servicio que más te interesa vender. Reúne una foto que puedas publicar, las preguntas que recibes por teléfono y un ejemplo de una solicitud bien hecha. Con eso definimos las secciones y qué datos pedir."
+      }
+    ]
   },
   {
     "icon": "system",
@@ -17,7 +34,24 @@
     "topic": "app",
     "action": "Definir mi sistema",
     "example": "Necesito un sistema para consultar los horarios libres y reservar citas sin duplicarlas.",
-    "label": "Software a medida"
+    "label": "Software a medida",
+    "path": "/software-a-medida/",
+    "heading": "Software a medida en Monterrey",
+    "summary": "Desarrollamos sistemas para gestionar citas, ventas y pedidos en un solo lugar, con permisos y reglas adaptados a la operación de tu empresa.",
+    "details": [
+      {
+        "heading": "Una agenda para todo el equipo",
+        "body": "Dos personas pueden ofrecer el mismo horario a clientes distintos. En una agenda compartida, ambas ven la disponibilidad y el sistema vuelve a comprobar el horario antes de confirmar cada cita."
+      },
+      {
+        "heading": "Qué pasa si cambia un pedido",
+        "body": "Podemos definir quién toma el pedido, quién registra el pago y quién autoriza una cancelación. Un historial permite consultar qué cambió y quién debe dar el siguiente paso."
+      },
+      {
+        "heading": "Cómo probar la primera versión",
+        "body": "Elige una operación frecuente y cuéntanos cómo la resuelves hoy. Probamos el recorrido completo con datos ficticios, incluyendo un caso que se salga de lo habitual, como dos solicitudes simultáneas o una entrega parcial."
+      }
+    ]
   },
   {
     "icon": "bolt",
@@ -27,7 +61,24 @@
     "topic": "auto",
     "action": "Automatizar una tarea",
     "example": "Hoy preparo mi reporte de ventas en varias hojas. Quiero obtener el total del día sin repetir registros.",
-    "label": "Automatización"
+    "label": "Automatización",
+    "path": "/automatizacion/",
+    "heading": "Automatización de procesos",
+    "summary": "Ayudamos a empresas de Monterrey a preparar reportes de ventas, identificar duplicados y avisar al equipo cuando una tarea requiere atención.",
+    "details": [
+      {
+        "heading": "Del registro al cierre de ventas",
+        "body": "Si cada tarde juntas varias hojas, podemos reunir las ventas por fecha, separar devoluciones y preparar un resumen. Antes de sumar, acordamos qué combinación de sucursal y folio identifica una venta."
+      },
+      {
+        "heading": "Cómo tratar las excepciones",
+        "body": "Un folio repetido puede ser una corrección. El sistema puede conservar ambos registros, ponerlos en una lista de revisión y mostrar cómo cambiaría el total. La persona a cargo decide qué movimiento cuenta."
+      },
+      {
+        "heading": "Cómo medir el resultado",
+        "body": "Prepara una copia sin datos personales de un cierre reciente. Compara los totales y el tiempo que requiere cada paso, incluida la revisión de excepciones. Es una forma de decidir si conviene automatizar el resto del proceso."
+      }
+    ]
   },
   {
     "icon": "link",
@@ -37,7 +88,24 @@
     "topic": "link",
     "action": "Conectar mis sistemas",
     "example": "Quiero que los datos que registro en un sistema se actualicen en el otro automáticamente.",
-    "label": "Conexión de sistemas"
+    "label": "Conexión de sistemas",
+    "path": "/integracion-de-sistemas/",
+    "heading": "Integración de sistemas",
+    "summary": "Conectamos las herramientas de ventas, inventario y envíos de tu negocio para mantener los pedidos al día sin capturar la misma información dos veces.",
+    "details": [
+      {
+        "heading": "Qué sistema tiene el dato correcto",
+        "body": "En una tienda, el punto de venta registra el cobro y el almacén controla las existencias. Definimos qué herramienta puede modificar cada dato y qué evento debe enviarse a las demás."
+      },
+      {
+        "heading": "Una venta, un movimiento de inventario",
+        "body": "Al confirmar una venta, el almacén recibe el folio y las cantidades. Si la conexión falla y el mensaje llega dos veces, el folio permite reconocer la operación que ya se aplicó."
+      },
+      {
+        "heading": "Qué revisamos antes de conectar",
+        "body": "Dinos qué plataformas usas y qué información copias entre ellas. Revisamos si ofrecen una API o permiten intercambiar archivos, con qué frecuencia deben actualizarse y cómo se detectarán los movimientos pendientes."
+      }
+    ]
   },
   {
     "icon": "talk",
@@ -47,6 +115,23 @@
     "topic": "help",
     "action": "Solicitar asesoría",
     "example": "Me gustaría revisar las herramientas que usa mi equipo y decidir qué conviene mejorar primero.",
-    "label": "Asesoría y soporte"
+    "label": "Asesoría y soporte",
+    "path": "/consultoria-tecnologica/",
+    "heading": "Consultoría tecnológica y soporte",
+    "summary": "Revisamos las herramientas y procesos de tu empresa en Monterrey para priorizar mejoras y acompañar a tu equipo cuando cambia la forma de trabajar.",
+    "details": [
+      {
+        "heading": "Dónde se detiene el trabajo",
+        "body": "Si los pedidos llegan por varios canales, seguimos uno desde la primera consulta hasta la entrega. Identificamos dónde se pierde información y quién tiene que pedirla de nuevo."
+      },
+      {
+        "heading": "Qué conviene cambiar primero",
+        "body": "A veces basta con compartir una lista de pendientes y asignar un responsable por pedido. Si el problema persiste, podemos comparar el costo de ajustar tu herramienta actual con el de conectar sistemas o desarrollar uno propio."
+      },
+      {
+        "heading": "Cómo dar seguimiento",
+        "body": "Elegimos una señal fácil de revisar, como cuántos pedidos terminan el día sin responsable. Con el equipo definimos una prueba, una fecha para revisar el resultado y el soporte que necesitarán después."
+      }
+    ]
   }
 ]
