@@ -598,7 +598,7 @@ Si es tu primera vez con gráficos, comienza por una observación. El cerro, el 
 
 ### La bienvenida y la letra O
 
-En una visita nueva, [head.js](../src/scripts/head.js) evalúa si corresponde mostrar la bienvenida. Entrar directamente a `/#contacto` o tener activada la preferencia de movimiento reducido cambia ese recorrido. Al recargar hay una ruta adicional para recuperar la lectura. [intro.js](../src/scripts/intro.js) mide el nombre y la posición final de la portada, obtiene puntos de las letras y prepara el desplazamiento de las partículas.
+En la primera visita, [head.js](../src/scripts/head.js) muestra la bienvenida y guarda `nithos:intro:v1` en `localStorage`; en visitas y recargas posteriores ya no se repite y la posición de lectura se restaura directo. Entrar directamente a `/#contacto` o tener activada la preferencia de movimiento reducido también evita la intro. **Repetir intro** en el pie la muestra otra vez a petición. [intro.js](../src/scripts/intro.js) mide el nombre y la posición final de la portada, obtiene puntos de las letras y prepara el desplazamiento de las partículas.
 
 La función `introTimeline` de [geometry.js](../src/scripts/geometry.js) calcula varios avances simultáneos. Los tiempos son segundos desde el inicio de la animación. Los intervalos se superponen.
 
@@ -770,7 +770,7 @@ Los enlaces relacionados se calculan al compilar. Un tema compartido, como `web`
 | [sitemap.xml.ts](../src/pages/sitemap.xml.ts) | ¿Qué direcciones incluye el mapa del sitio? |
 | [robots.txt.ts](../src/pages/robots.txt.ts) | ¿Qué acceso se declara a los rastreadores y dónde está el mapa? |
 
-[astro.config.mjs](../astro.config.mjs) obtiene el origen público de `URL` y usa `https://nithos.netlify.app` como respaldo. [Seo.astro](../src/components/Seo.astro) combina la compilación de producción con la decisión de indexación tomada a partir de `CONTEXT`. Una compilación sin `CONTEXT` puede permitir indexación. Una vista previa de Netlify con contexto distinto de `production` emite `noindex,follow`. El servidor de desarrollo y la vista previa local de archivos ya compilados pueden mostrar etiquetas diferentes.
+[astro.config.mjs](../astro.config.mjs) fija el origen canónico en `https://nithos.com.mx` y solo lo cambia si se define `NITHOS_SITE_URL`; deliberadamente ignora `URL`/`DEPLOY_URL` de Netlify para que ningún subdominio `*.netlify.app` llegue a sitemap, robots o canonical. [Seo.astro](../src/components/Seo.astro) combina la compilación de producción con la decisión de indexación tomada a partir de `CONTEXT`. Una compilación sin `CONTEXT` puede permitir indexación. Una vista previa de Netlify con contexto distinto de `production` emite `noindex,follow`. El servidor de desarrollo y la vista previa local de archivos ya compilados pueden mostrar etiquetas diferentes.
 
 **Compruébalo.** Abre el código fuente de una ficha y busca `canonical`. Compáralo con la entrada de `/sitemap.xml` y la dirección de `/robots.txt`. Si el dominio cambia, revisa el origen de compilación y vuelve a generar el sitio. Estas etiquetas describen la intención del proyecto. La presencia efectiva en los resultados se comprueba aparte.
 
@@ -877,7 +877,7 @@ Comienza por reproducir el problema con una acción concreta. Anota la direcció
 | La luz pasa fuera de la montaña | Comprueba el tamaño y la posición de `#valley`. | Compara `ridgePoints` con la imagen y las escalas de `layout.js`. |
 | Hay menos avisos de los esperados | Revisa modo, entregados, límite estricto y revisiones. | Quita filtros, reinicia y repite la tabla del [capítulo 8](#8-el-mapa-y-las-alertas). |
 | Una consulta local ofrece copiar el texto | Comprueba si el HTML contiene la marca `form-name` de Netlify. | Es esperable en local. Usa la prueba simulada de Contacto. |
-| Un enlace abre un dominio inesperado | Mira la etiqueta canónica y el mapa del sitio. | Compara `URL` de compilación con [astro.config.mjs](../astro.config.mjs). |
+| Un enlace abre un dominio inesperado | Mira la etiqueta canónica y el mapa del sitio. | Comprueba que `NITHOS_SITE_URL` no esté definida con otro origen en [astro.config.mjs](../astro.config.mjs). |
 
 ### Qué se publica
 

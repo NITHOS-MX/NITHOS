@@ -1,0 +1,62 @@
+---
+import '../styles/base/theme.css';
+import '../styles/base/defaults.css';
+import '../styles/layout/page.css';
+import '../styles/components/buttons.css';
+import '../styles/reading.css';
+import '../styles/base/accessibility.css';
+import Symbols from '../components/Symbols.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<!DOCTYPE html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#030711" />
+    <meta name="robots" content="noindex,follow" />
+    <meta
+      name="description"
+      content="La página que buscas no existe o cambió de dirección. Vuelve al inicio de NITHOS o conoce nuestros servicios en Monterrey."
+    />
+    <title>Página no encontrada | NITHOS</title>
+  </head>
+  <body>
+    <Symbols />
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="wrap">
+      <a class="wordmark" href="/" aria-label="NITHOS, inicio">NITHOS</a>
+      <nav aria-label="Principal">
+        <a href="/#servicios">Servicios</a>
+        <a href="/#proyectos">Proyectos</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <a class="headCTA" href="/#contacto">Contacto <Icon name="go" /></a>
+    </header>
+    <main id="contenido" class="wrap">
+      <section class="readingIntro" aria-labelledby="titulo-404">
+        <div class="headline">
+          <p class="kicker"><i><Icon name="star" /></i>Error 404</p>
+          <h1 id="titulo-404">Esta página cambió de órbita.</h1>
+          <p class="lead">
+            El enlace que abriste ya no existe o se movió a otra dirección.
+            Puedes volver al inicio, conocer nuestros servicios o contarnos
+            qué necesitas para tu empresa.
+          </p>
+          <div class="actions">
+            <a class="btn blue" href="/">Volver al inicio <Icon name="go" /></a>
+            <a class="link" href="/#servicios">Ver servicios <Icon name="arr" /></a>
+            <a class="link" href="/#contacto">Cuéntanos tu idea <Icon name="arr" /></a>
+          </div>
+        </div>
+        <img class="orbitArt" src="/images/orbita.webp" width="674" height="630" alt="" loading="lazy" />
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="/" class="wordmark">NITHOS</a>
+      <span>Monterrey, Nuevo León, México</span>
+      <a class="link" href="/#contacto">Cuéntanos tu idea <Icon name="go" /></a>
+    </footer>
+  </body>
+</html>

@@ -4,24 +4,32 @@ import assert from 'node:assert/strict';
 export async function testReload(openPage, base) {
   const firstScroll = await openPage({ viewport: { width: 1366, height: 768 } });
   await firstScroll.goto(base, { waitUntil: 'domcontentloaded' });
-  for (const reload of [false, true]) {
-    if (reload) {
-      await firstScroll
-        .locator('#proyectos')
-        .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
-      await firstScroll.reload({ waitUntil: 'domcontentloaded' });
-    }
-    await firstScroll.waitForFunction(() => document.documentElement.classList.contains('hasOrbit'));
-    await firstScroll.mouse.wheel(0, 120);
-    await firstScroll.waitForFunction(
-      () => scrollY > 0 && !document.documentElement.classList.contains('arriving'),
-    );
-    await firstScroll.waitForTimeout(700);
-    assert(
-      Math.abs((await firstScroll.evaluate(() => scrollY)) - 120) < 2,
-      'Respetar el primer giro sin volver al destino guardado',
-    );
-  }
+  await firstScroll.waitForFunction(() => document.documentElement.classList.contains('hasOrbit'));
+  await firstScroll.mouse.wheel(0, 120);
+  await firstScroll.waitForFunction(
+    () => scrollY > 0 && !document.documentElement.classList.contains('arriving'),
+  );
+  await firstScroll.waitForTimeout(700);
+  assert(
+    Math.abs((await firstScroll.evaluate(() => scrollY)) - 120) < 2,
+    'Respetar el primer giro sin volver al destino guardado',
+  );
+  // La intro solo se muestra en la primera visita: al recargar en Proyectos
+  // la posición se restaura directo, sin volver a pasar por la bienvenida.
+  await firstScroll
+    .locator('#proyectos')
+    .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  const proyectosY = await firstScroll.evaluate(() => scrollY);
+  await firstScroll.reload({ waitUntil: 'domcontentloaded' });
+  await firstScroll.waitForFunction(() => document.documentElement.classList.contains('hasOrbit'));
+  assert(
+    !(await firstScroll.evaluate(() => document.documentElement.classList.contains('arriving'))),
+    'La recarga no repite la intro',
+  );
+  assert(
+    Math.abs((await firstScroll.evaluate(() => scrollY)) - proyectosY) < 5,
+    'La recarga restaura la posición sin intro',
+  );
   await firstScroll.close();
   console.log('OK primer gesto en visita nueva y recarga');
   const page = await openPage({ viewport: { width: 1366, height: 768 } });
@@ -48,11 +56,9 @@ export async function testReload(openPage, base) {
   await page.keyboard.press('Escape');
   await page.locator('#contacto').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
   const previousY = await page.evaluate(() => scrollY);
+  await page.evaluate(() => { window.introSeen = false; });
   await page.reload({ waitUntil: 'domcontentloaded' });
-  assert(await page.evaluate(() => window.introSeen), 'La recarga debe activar la intro');
-  await page.waitForFunction(() => !document.documentElement.classList.contains('arriving'));
-  assert.equal(await page.evaluate(() => scrollY), 0, 'Inicio queda visible después de la intro');
-  await page.waitForFunction((y) => scrollY > 20 && scrollY < y - 20, previousY);
+  assert(!(await page.evaluate(() => window.introSeen)), 'La recarga no repite la intro');
   await page.waitForFunction((y) => Math.abs(scrollY - y) < 1, previousY);
   assert(
     Math.abs((await page.evaluate(() => scrollY)) - previousY) < 5,
@@ -95,11 +101,12 @@ export async function testReload(openPage, base) {
             : cdp.send('Page.navigate', { url: before.url, transitionType: 'typed' }),
         ]);
       await reloadPage.waitForFunction(() => document.documentElement.classList.contains('hasOrbit'));
-      assert(await reloadPage.locator('#initials').isVisible());
+      assert(!(await reloadPage.locator('#initials').isVisible()));
       const started = await reloadPage.evaluate(() => performance.now());
-      assert.equal(await reloadPage.evaluate(() => scrollY), 0);
-      await reloadPage.waitForFunction(() => !document.documentElement.classList.contains('arriving'));
-      assert.equal(await reloadPage.evaluate(() => scrollY), 0, 'Primero se ve la portada normal');
+      assert(
+        !(await reloadPage.evaluate(() => document.documentElement.classList.contains('arriving'))),
+        'La recarga no repite la intro',
+      );
       await reloadPage.waitForFunction(
         ({ id, offset }) =>
           Math.abs(document.getElementById(id).getBoundingClientRect().top - offset) < 1,
@@ -117,7 +124,7 @@ export async function testReload(openPage, base) {
         }),
         id,
       );
-      assert(after.time - started > 2000, `Intro incompleta: ${mode}, ${id}`);
+      assert(after.time - started < 2000, `Restauración lenta sin intro: ${mode}, ${id}`);
       assert.equal(after.url, before.url);
       assert(
         Math.abs(after.offset - before.offset) < 5,
