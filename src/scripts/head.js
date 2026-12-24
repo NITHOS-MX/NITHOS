@@ -20,6 +20,16 @@
     navigationType === 'navigate' &&
     (!location.hash || location.hash === '#inicio') &&
     !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // La intro es un momento de marca para la primera visita, no un peaje en
+  // cada regreso o recarga. El pie conserva “Repetir intro” para verla otra vez.
+  const introKey = 'nithos:intro:v1';
+  let introSeen = false;
+  try {
+    introSeen = localStorage.getItem(introKey) === 'vista';
+  } catch {
+    /* Sin almacenamiento local se conserva el comportamiento anterior. */
+  }
+  const showIntro = !introSeen && (resume || defaultIntro);
   let pending = resume
     ? (saved ?? { url: location.href, id: location.hash.slice(1) || 'inicio' })
     : null;
@@ -64,12 +74,29 @@
     root.classList.remove('resuming', 'restorePending');
     history.scrollRestoration = previousRestoration;
   }
-  window.finishReloadIntro = () => {
+  window.finishReloadIntro = (instant = false) => {
     if (!pending || !root.classList.contains('resuming')) return;
     input.abort();
     const { id, offset } = pending;
     root.classList.remove('resuming', 'restorePending');
     const section = document.getElementById(id);
+    if (instant) {
+      // Sin intro no hay portada provisional que mostrar: se restaura directo
+      // la posición guardada para que recargar se sienta como recargar.
+      if (section && !(id === 'inicio' && !offset)) {
+        const target = Math.max(
+          0,
+          Math.min(
+            root.scrollHeight - innerHeight,
+            scrollY + section.getBoundingClientRect().top + (Number.isFinite(offset) ? offset : 0),
+          ),
+        );
+        scrollTo({ top: target, behavior: 'instant' });
+      }
+      pending = null;
+      history.scrollRestoration = previousRestoration;
+      return;
+    }
     scrollTo({ top: 0, behavior: 'instant' });
     const controls = new AbortController();
     let frame, timer;
@@ -119,18 +146,23 @@
       frame = requestAnimationFrame(step);
     }, 420); // Dejar leer Inicio antes de empezar a bajar.
   };
-  if (resume || defaultIntro) {
-    if (resume) {
-      history.scrollRestoration = 'manual';
-      root.classList.add('resuming', 'restorePending');
-      addEventListener('pageshow', () => root.classList.remove('restorePending'), { once: true });
-      for (const event of ['wheel', 'touchmove', 'keydown'])
-        addEventListener(event, cancelResume, { passive: true, capture: true, signal: input.signal });
-    }
+  if (resume) {
+    history.scrollRestoration = 'manual';
+    root.classList.add('resuming', 'restorePending');
+    addEventListener('pageshow', () => root.classList.remove('restorePending'), { once: true });
+    for (const event of ['wheel', 'touchmove', 'keydown'])
+      addEventListener(event, cancelResume, { passive: true, capture: true, signal: input.signal });
+  }
+  if (showIntro) {
+    try {
+      localStorage.setItem(introKey, 'vista');
+    } catch {}
     root.classList.add('arriving');
     window.openingTimeout = setTimeout(() => {
       root.classList.remove('arriving');
       window.finishReloadIntro();
     }, 4500);
+  } else if (resume) {
+    addEventListener('DOMContentLoaded', () => window.finishReloadIntro(true), { once: true });
   }
 })();

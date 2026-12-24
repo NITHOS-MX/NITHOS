@@ -7,7 +7,9 @@ import sharp from 'sharp';
 
 const root = resolve(process.env.NITHOS_TEST_DIST || 'dist');
 const read = file => readFileSync(join(root, file), 'utf8');
-const base = new URL('/', process.env.URL || 'https://nithos.netlify.app');
+// Debe coincidir con astro.config.mjs: el origen canónico es el dominio
+// propio, nunca el subdominio que Netlify expone en URL.
+const base = new URL('/', process.env.NITHOS_SITE_URL || 'https://nithos.com.mx');
 const expectedRobots = process.env.CONTEXT && process.env.CONTEXT !== 'production' ? 'noindex,follow' : 'index,follow';
 const pages = new Map();
 for (const file of readdirSync(root, { recursive: true })) {
@@ -82,5 +84,32 @@ test('Todas las páginas son accesibles desde la portada y sus enlaces internos 
       assert(linked, path + ' → ' + href);
       if (target.hash) assert(linked.includes('id="' + target.hash.slice(1) + '"'), path + ' → ' + href);
     }
+  }
+});
+
+test('La 404 es propia, en español y con salidas útiles', () => {
+  const html = read('404.html');
+  assert(html.includes('<html lang="es-MX">'));
+  assert(html.includes('<title>Página no encontrada | NITHOS</title>'));
+  assert(html.includes('<meta name="robots" content="noindex,follow"'));
+  for (const href of ['/', '/#servicios', '/#contacto']) {
+    assert(html.includes('href="' + href + '"'), href);
+  }
+});
+
+test('Las rutas viejas redirigen 301 a las vigentes en Netlify', () => {
+  const config = readFileSync(resolve('netlify.toml'), 'utf8');
+  const redirects = [
+    ['/servicios/paginas-web/', '/desarrollo-web/'],
+    ['/proyectos/bruma-cabanas-santiago/', '/proyectos/bruma/'],
+    ['/proyectos/alertas-retrasos/', '/proyectos/alertas-de-retrasos/'],
+  ];
+  for (const [from, to] of redirects) {
+    assert(
+      config.includes('from = "' + from + '"') &&
+        config.includes('to = "' + to + '"') &&
+        config.includes('status = 301'),
+      from + ' → ' + to,
+    );
   }
 });

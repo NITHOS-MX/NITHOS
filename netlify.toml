@@ -1,3 +1,42 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Rutas publicadas en versiones anteriores. Deben redirigir de forma
+# permanente a las rutas vigentes, también si se abren directo o las
+# rastrea un buscador sin ejecutar JavaScript.
+[[redirects]]
+  from = "/servicios/paginas-web"
+  to = "/desarrollo-web/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/servicios/paginas-web/"
+  to = "/desarrollo-web/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/proyectos/bruma-cabanas-santiago"
+  to = "/proyectos/bruma/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/proyectos/bruma-cabanas-santiago/"
+  to = "/proyectos/bruma/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/proyectos/alertas-retrasos"
+  to = "/proyectos/alertas-de-retrasos/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/proyectos/alertas-retrasos/"
+  to = "/proyectos/alertas-de-retrasos/"
+  status = 301
+  force = true

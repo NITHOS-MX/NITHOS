@@ -168,7 +168,7 @@ La licencia del proyecto se encuentra en [LICENSE](LICENSE). Las fuentes y los i
 
 ## Publicación y dominio
 
-Netlify ejecuta `npm run build` y publica `dist/`. La configuración toma la variable de compilación `URL` del sitio principal. En una compilación local sin esa variable usa [nithos.netlify.app](https://nithos.netlify.app/). El desarrollo y las vistas previas de Netlify emiten `noindex,follow`. La compilación de producción permite la indexación. En otro proveedor define `URL` con el origen HTTPS definitivo y `CONTEXT` con `production` solo al publicar.
+Netlify ejecuta `npm run build` y publica `dist/`. El origen canónico es siempre [nithos.com.mx](https://nithos.com.mx): no se usa la variable `URL` de Netlify porque puede contener el subdominio `*.netlify.app` y contaminar sitemap, robots, canonical y Open Graph. Solo una migración de dominio debería definir `NITHOS_SITE_URL` con el nuevo origen HTTPS. El desarrollo y las vistas previas de Netlify emiten `noindex,follow`; la compilación de producción permite la indexación.
 
 1. Revisa la vista previa de la rama y los enlaces de cada servicio. Comprueba la detección del formulario en Netlify y el correo de destino. Las pruebas de envío locales son simuladas.
 2. Al conectar el dominio propio, configúralo como principal en Netlify, comprueba HTTPS y vuelve a compilar. Verifica que los dominios alternativos redirijan al principal y que la etiqueta canónica, `robots.txt` y el mapa coincidan.

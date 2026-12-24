@@ -1,10 +1,13 @@
 import { defineConfig } from 'astro/config';
 
-// URL corresponde al dominio principal de Netlify, incluso en una vista previa.
-// Nunca usamos DEPLOY_URL para los enlaces públicos del sitio.
-const site = new URL(process.env.URL || 'https://nithos.netlify.app');
+// El origen canónico es el dominio propio, no el subdominio que Netlify
+// expone en URL/DEPLOY_URL. Usar esas variables hacía que sitemap, robots,
+// canonical y Open Graph apuntaran a un dominio de Netlify. Solo se permite
+// cambiarlo de forma explícita con NITHOS_SITE_URL, por ejemplo al migrar
+// de dominio; las vistas previas siguen emitiendo noindex por CONTEXT.
+const site = new URL(process.env.NITHOS_SITE_URL || 'https://nithos.com.mx');
 if (site.protocol !== 'https:' || site.username || site.password) {
-  throw new Error('URL debe ser el origen HTTPS público del sitio.');
+  throw new Error('NITHOS_SITE_URL debe ser el origen HTTPS público del sitio.');
 }
 
 export default defineConfig({

@@ -44,7 +44,7 @@ Los tiempos están en `geometry.js → introTimeline()`. Varios canales se solap
 | `heading` | 1.58 a 2.20 | Se revela el título. |
 | `page` | 1.67 a 2.27 | Entra el resto de la interfaz. |
 
-En recarga, `head.js` usa el registro de sesión `nithos:lectura:v1` para reconocer la sección y la distancia desde ella. Una portada estática puede cubrir la restauración. Escape, rueda o gesto permiten omitir la espera. El movimiento reducido, un enlace a otra sección y la repetición explícita merecen pruebas separadas. Para cambiar la duración comprueba también `end`, los temporizadores de `head.js` y `intro.js`, y el momento de devolver el foco.
+La intro solo se muestra en la primera visita: `head.js` guarda `nithos:intro:v1` en `localStorage`. En recarga usa el registro de sesión `nithos:lectura:v1` para reconocer la sección y la distancia desde ella, y restaura la posición directo, sin repetir la bienvenida. Escape, rueda o gesto permiten omitir la espera. El movimiento reducido, un enlace a otra sección y la repetición explícita merecen pruebas separadas. Para cambiar la duración comprueba también `end`, los temporizadores de `head.js` y `intro.js`, y el momento de devolver el foco.
 
 ## 3. Matemáticas de la cámara y el giro
 

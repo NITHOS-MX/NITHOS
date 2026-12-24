@@ -17,7 +17,7 @@ Trabaja desde la raíz de `nithos.com.mx`. Ejecuta `npm run dev` y abre la direc
 | Tarjetas o ejemplos de Servicios | `src/styles/sections/services.css` y `src/styles/components/service-examples.css` | `.choice`, `.detail`, `#mini` |
 | Ventanas, demo de alertas o Bruma | `src/styles/components/dialogs.css`, `src/styles/demos/alerts.css` y `bruma.css` | `.modalBody`, `#demo`, `#website` |
 | Enlaces sociales o año del pie | `src/components/SocialLinks.astro` y `Footer.astro` | Destino de cada red y `.footerBase` |
-| Título, descripción e indexación | `src/components/Seo.astro`, `astro.config.mjs` | `URL`, `CONTEXT`, `canonical` y `robots` |
+| Título, descripción e indexación | `src/components/Seo.astro`, `astro.config.mjs` | `NITHOS_SITE_URL`, `CONTEXT`, `canonical` y `robots` |
 | Contenido y ruta de una ficha | `src/data/` y `src/data/pages.ts` | `path`, `summary`, `details` y `related` |
 | Diseño de las páginas de lectura | `src/layouts/Reading.astro` y `src/styles/reading.css` | `.readingIntro`, `.readingBody` y `.articleList` |
 | Audio | `src/pages/index.astro` y `src/scripts/audio.js` | `#orbita`, `data-src`, `sectionVolumes`, `playNote()` |
@@ -50,7 +50,7 @@ La variable se redefine solo en el elemento que tiene las dos clases dentro de `
 
 Cada registro de servicio, proyecto o guía tiene un `path` único que empieza y termina en barra. Conserva las rutas publicadas. Si una cambia, configura una redirección permanente desde la anterior. El catálogo alimenta las fichas, los enlaces y el mapa del sitio. `details` contiene bloques de texto con `heading` y `body`. En las guías, `sections` se usa también en el diálogo breve de la portada.
 
-Tras cambiar el número de páginas, actualiza los recuentos en `scripts/seo.test.mjs` y `scripts/seo-browser.mjs`. Ejecuta `npm run verify` y `npm run test:seo`. Para comprobar un dominio sin modificar DNS o Netlify, define `URL` y `CONTEXT` en la terminal antes de compilar. Elige `deploy-preview` para la revisión y `production` para probar la salida pública. Elimina las variables de prueba al terminar.
+Tras cambiar el número de páginas, actualiza los recuentos en `scripts/seo.test.mjs` y `scripts/seo-browser.mjs`. Ejecuta `npm run verify` y `npm run test:seo`. Para comprobar un dominio sin modificar DNS o Netlify, define `NITHOS_SITE_URL` y `CONTEXT` en la terminal antes de compilar. Elige `deploy-preview` para la revisión y `production` para probar la salida pública. Elimina las variables de prueba al terminar.
 
 ## 3. Agregar o editar un servicio
 
